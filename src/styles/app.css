@@ -59,7 +59,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.96fr) minmax(0, 1.02fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
   gap: 0;
   border: 1px solid var(--border);
   background: var(--panel-bg);
@@ -81,7 +81,6 @@
 .posterColumnLeft {
   padding: 1.9rem 1.65rem 1.55rem;
   gap: 1.45rem;
-  justify-content: space-between;
 }
 
 .posterColumnCenter {
@@ -104,6 +103,7 @@
 }
 
 .heroPanel {
+  flex: 1;
   padding: 1.1rem 1rem 1rem;
   display: flex;
   flex-direction: column;
@@ -304,7 +304,7 @@
 }
 
 .seasonPanel {
-  min-height: 100%;
+  flex: 1;
   padding: 1.55rem 1.45rem 1.4rem;
   display: flex;
   flex-direction: column;
@@ -346,9 +346,11 @@
 }
 
 .accessPanel {
+  flex: 1;
   padding: 0.85rem;
   display: grid;
   gap: 0.95rem;
+  align-content: start;
 }
 
 .mapCard {
@@ -743,6 +745,80 @@
   25%        { transform: translateX(var(--sway))              rotate(calc(var(--spin) * 0.35)); }
   50%        { transform: translateX(0)                        rotate(calc(var(--spin) * 0.7)); }
   75%        { transform: translateX(calc(var(--sway) * -0.65)) rotate(var(--spin)); }
+}
+
+/* ─── Medium desktop ─── */
+@media (min-width: 841px) and (max-width: 1100px) {
+  .posterShell {
+    padding: 0.65rem 0.75rem 0;
+  }
+
+  .topBar {
+    font-size: 1.2rem;
+  }
+
+  .posterColumn {
+    min-height: 580px;
+  }
+
+  .posterColumnLeft {
+    padding: 1.4rem 1.2rem 1.2rem;
+    gap: 1.1rem;
+  }
+
+  .posterColumnCenter {
+    padding: 1.2rem 1.1rem 1.1rem;
+  }
+
+  .posterColumnRight {
+    padding: 1.1rem 1.1rem 1.05rem;
+  }
+
+  .heroPanel {
+    gap: 0.75rem;
+  }
+
+  .brandJapanese {
+    font-size: clamp(1.3rem, 1.6vw, 1.75rem);
+  }
+
+  .heroTitle {
+    font-size: clamp(1.85rem, 2.2vw, 2.8rem);
+  }
+
+  .heroDateValue {
+    font-size: clamp(2.7rem, 2.9vw, 3.8rem);
+  }
+
+  .heroEmblemWrap {
+    width: min(80%, 14rem);
+  }
+
+  .seasonPanel {
+    padding: 1.3rem 1.1rem 1.2rem;
+    gap: 1rem;
+  }
+
+  .seasonHeading {
+    font-size: clamp(1.85rem, 2.4vw, 2.9rem);
+  }
+
+  .mapFrame {
+    min-height: 13rem;
+  }
+
+  .gallerySection {
+    padding: 0 0.75rem;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .rsvpSection {
+    padding: 0 0.75rem;
+  }
 }
 
 /* ─── Mobile ─── */
