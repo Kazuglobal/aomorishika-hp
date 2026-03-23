@@ -31,7 +31,6 @@ export const eventPageContent = {
     venueLabel: "アップルパレス青森",
     address: "〒030-0802 青森県青森市本町5丁目1-5",
     phone: "017-723-5610",
-    parking: "学校へお問い合わせください",
   },
   links: {
     label: "出欠フォームはこちら",
