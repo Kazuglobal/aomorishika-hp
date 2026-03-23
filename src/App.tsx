@@ -7,6 +7,7 @@ import { SeasonMessagePanel } from "./components/SeasonMessagePanel";
 import { TopBar } from "./components/TopBar";
 import { GalleryPanel } from "./components/GalleryPanel";
 import { RsvpPanel } from "./components/RsvpPanel";
+import { PostcardPanel } from "./components/PostcardPanel";
 import { eventPageContent } from "./data/eventPageContent";
 
 export default function App() {
@@ -40,6 +41,8 @@ export default function App() {
         subheading={eventPageContent.gallery.subheading}
         items={[...eventPageContent.gallery.items]}
       />
+
+      <PostcardPanel />
 
       <RsvpPanel
         links={eventPageContent.links}
