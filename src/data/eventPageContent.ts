@@ -12,7 +12,7 @@ export const eventPageContent = {
     date: "11.14",
     weekday: "土",
     time: "開催時間はご案内にてお知らせします",
-    venue: "青森歯科医療専門学校",
+    venue: "アップルパレス青森",
   },
   intro: {
     body:
@@ -27,11 +27,10 @@ export const eventPageContent = {
   },
   access: {
     mapEmbedUrl:
-      "https://www.google.com/maps?q=%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E4%B8%89%E5%86%85%E5%AD%97%E7%A8%B2%E5%85%83122-2&output=embed",
-    venueLabel: "青森歯科医療専門学校",
-    address: "〒038-0031 青森県青森市三内字稲元122-2",
-    phone: "017-782-3040",
-    parking: "学校へお問い合わせください",
+      "https://maps.google.com/maps?q=%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%AC%E3%82%B9%E9%9D%92%E6%A3%AE+%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E6%9C%AC%E7%94%BA5%E4%B8%81%E7%9B%AE1-5&output=embed&hl=ja",
+    venueLabel: "アップルパレス青森",
+    address: "〒030-0802 青森県青森市本町5丁目1-5",
+    phone: "017-723-5610",
   },
   links: {
     label: "出欠フォームはこちら",
