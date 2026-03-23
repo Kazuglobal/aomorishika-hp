@@ -3,7 +3,6 @@ import { FallingLeaves } from "./components/FallingLeaves";
 import { AccessPanel } from "./components/AccessPanel";
 import { HeroPanel } from "./components/HeroPanel";
 import { IntroPanel } from "./components/IntroPanel";
-import { QrPanel } from "./components/QrPanel";
 import { SeasonMessagePanel } from "./components/SeasonMessagePanel";
 import { TopBar } from "./components/TopBar";
 import { GalleryPanel } from "./components/GalleryPanel";
@@ -33,7 +32,6 @@ export default function App() {
         </div>
         <div className="posterColumn posterColumnRight">
           <AccessPanel access={eventPageContent.access} />
-          <QrPanel links={eventPageContent.links} />
         </div>
       </section>
 

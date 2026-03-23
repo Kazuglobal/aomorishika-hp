@@ -137,10 +137,11 @@
 .brandJapanese {
   margin: 0;
   font-family: var(--font-jp);
-  font-size: clamp(2rem, 2.15vw, 2.7rem);
+  font-size: clamp(1.55rem, 1.85vw, 2.1rem);
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .brandEnglish {
@@ -807,8 +808,9 @@
   }
 
   .brandJapanese {
-    font-size: clamp(1.95rem, 8vw, 2.5rem);
-    letter-spacing: 0.1em;
+    font-size: clamp(1.3rem, 6.5vw, 1.9rem);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 
   .brandEnglish {
