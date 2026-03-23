@@ -839,10 +839,10 @@
   }
 
   .heroTitle {
-    max-width: 6.4em;
-    font-size: clamp(2rem, 10vw, 2.9rem);
-    line-height: 1.08;
-    letter-spacing: 0.06em;
+    max-width: none;
+    font-size: clamp(1.65rem, 7.5vw, 2.3rem);
+    line-height: 1.25;
+    letter-spacing: 0.07em;
   }
 
   .heroDateRow {

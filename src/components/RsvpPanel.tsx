@@ -44,16 +44,6 @@ export function RsvpPanel({ links, rsvp }: RsvpPanelProps) {
           </a>
         </div>
 
-        <div className="rsvpFrameWrap">
-          <p className="rsvpFrameLabel">{links.label}</p>
-          <iframe
-            className="rsvpFrame"
-            src={links.embedUrl}
-            title={links.iframeTitle}
-            loading="lazy"
-            allowFullScreen
-          />
-        </div>
       </div>
     </section>
   );
