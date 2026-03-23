@@ -703,6 +703,47 @@
   color: var(--text-soft);
 }
 
+/* ─── Falling leaves animation ─── */
+.fallingLeavesContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.fallingLeafOuter {
+  position: absolute;
+  top: -8%;
+  animation: leafDrop linear infinite;
+  will-change: top;
+}
+
+.fallingLeafInner {
+  animation: leafSway ease-in-out infinite;
+  will-change: transform;
+}
+
+.fallingLeafImg {
+  display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 2px 5px rgba(122, 75, 34, 0.25));
+}
+
+@keyframes leafDrop {
+  0%   { top: -8%;  opacity: 0; }
+  6%   { opacity: 0.88; }
+  88%  { opacity: 0.6; }
+  100% { top: 110%; opacity: 0; }
+}
+
+@keyframes leafSway {
+  0%,  100% { transform: translateX(0)                         rotate(0deg); }
+  25%        { transform: translateX(var(--sway))              rotate(calc(var(--spin) * 0.35)); }
+  50%        { transform: translateX(0)                        rotate(calc(var(--spin) * 0.7)); }
+  75%        { transform: translateX(calc(var(--sway) * -0.65)) rotate(var(--spin)); }
+}
+
 /* ─── Mobile ─── */
 @media (max-width: 840px) {
   .posterShell {

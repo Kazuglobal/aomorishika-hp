@@ -20,13 +20,6 @@ export function QrPanel({ links }: QrPanelProps) {
         <span className="qrCtaIcon" aria-hidden="true">✉</span>
         フォームを開く
       </a>
-      <iframe
-        allowFullScreen
-        className="attendanceFrame"
-        loading="lazy"
-        src={links.embedUrl}
-        title={links.iframeTitle}
-      />
     </section>
   );
 }
