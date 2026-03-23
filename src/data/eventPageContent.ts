@@ -27,7 +27,7 @@ export const eventPageContent = {
   },
   access: {
     mapEmbedUrl:
-      "https://www.google.com/maps?q=%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%AC%E3%82%B9%E9%9D%92%E6%A3%AE&output=embed",
+      "https://maps.google.com/maps?q=%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%83%91%E3%83%AC%E3%82%B9%E9%9D%92%E6%A3%AE+%E9%9D%92%E6%A3%AE%E7%9C%8C%E9%9D%92%E6%A3%AE%E5%B8%82%E6%9C%AC%E7%94%BA5%E4%B8%81%E7%9B%AE1-5&output=embed&hl=ja",
     venueLabel: "アップルパレス青森",
     address: "〒030-0802 青森県青森市本町5丁目1-5",
     phone: "017-723-5610",
