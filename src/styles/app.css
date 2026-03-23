@@ -196,7 +196,7 @@
   line-height: 1.12;
   letter-spacing: 0.08em;
   font-weight: 700;
-  text-wrap: balance;
+  white-space: pre-line;
 }
 
 .heroDateRow {
