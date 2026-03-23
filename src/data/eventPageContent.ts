@@ -23,7 +23,7 @@ export const eventPageContent = {
   message: {
     heading: "再会を祝うひととき",
     body:
-      "同窓生の皆さまが集い、つながりを深める記念の場として\n準備を進めています。\n\nご多用中のところ誠に恐れ入りますが、ぜひご出席賜りますよう\n心よりお願い申し上げます。",
+      "同窓生の皆さまが集い、つながりを深める\n記念の場として準備を進めています。\n\nご多用中のところ誠に恐れ入りますが、\nぜひご出席賜りますよう\n心よりお願い申し上げます。",
   },
   access: {
     mapEmbedUrl:
@@ -56,7 +56,7 @@ export const eventPageContent = {
     eyebrow: "RSVP",
     body: "ご出席・欠席のご連絡をお願いいたします。\n下記のボタンよりフォームにアクセスし、ご回答をお願いいたします。",
     buttonLabel: "出欠フォームへ進む",
-    deadline: "詳細は別途ご案内いたします",
+    deadline: "2026年10月1日（木）",
   },
   assets: {
     logo: "/assets/logo-placeholder.svg",
