@@ -1,7 +1,8 @@
+import { QRCodeSVG } from "qrcode.react";
 import { eventPageContent } from "../data/eventPageContent";
 
 export function PostcardPanel() {
-  const { event, brand, rsvp, access } = eventPageContent;
+  const { event, brand, rsvp, access, links } = eventPageContent;
 
   return (
     <section className="postcardSection" aria-label="総会案内ハガキ">
@@ -52,7 +53,7 @@ export function PostcardPanel() {
                 <div className="postcardDetailRow">
                   <dt>出　欠</dt>
                   <dd>
-                    同封の返信ハガキにてご回答ください
+                    右記QRコードよりオンラインにてご回答ください
                     <br />
                     <span className="postcardDetailSub">
                       締切：{rsvp.deadline}
@@ -75,53 +76,43 @@ export function PostcardPanel() {
           <div className="postcardDecorLeaf postcardDecorLeafBL" aria-hidden="true">🍁</div>
         </div>
 
-        {/* ── 返信裏面（出欠記入欄） ── */}
+        {/* ── 返信面（QRコード） ── */}
         <div className="postcardCard postcardReply">
-          <div className="postcardCornerMark">返信裏面</div>
+          <div className="postcardCornerMark">出欠フォーム</div>
 
-          <div className="postcardBody">
-            <p className="postcardReplyTitle">出欠ご返信</p>
+          <div className="postcardBody postcardQrBody">
+            <p className="postcardReplyTitle">出欠のご回答はこちら</p>
 
-            <div className="postcardReplyBlock">
-              <p className="postcardReplyLabel">ご出席・ご欠席どちらかを○で囲んでください</p>
-              <p className="postcardReplyChoice">ご出席　・　ご欠席</p>
+            <div className="postcardQrCenter">
+              <div className="postcardQrFrame">
+                <QRCodeSVG
+                  value={links.embedUrl}
+                  size={160}
+                  bgColor="#fefaf3"
+                  fgColor="#7a4b22"
+                  level="M"
+                  style={{ display: "block" }}
+                />
+              </div>
+              <p className="postcardQrCaption">QRコードを読み込んで<br />出欠フォームへ</p>
+              <p className="postcardQrUrl">{links.label}</p>
             </div>
 
-            <div className="postcardReplyBlock">
-              <p className="postcardReplyLabel">ご芳名</p>
-              <div className="postcardReplyField">
-                <div className="postcardReplyLine" />
-                <p className="postcardReplyFieldHint">「ご芳」を二重線で消してお名前をご記入ください</p>
+            <div className="postcardQrMeta">
+              <div className="postcardQrMetaRow">
+                <span className="postcardQrMetaLabel">回答締切</span>
+                <span className="postcardQrMetaValue">{rsvp.deadline}</span>
+              </div>
+              <div className="postcardQrMetaRow">
+                <span className="postcardQrMetaLabel">お問合せ</span>
+                <span className="postcardQrMetaValue">{access.phone}</span>
               </div>
             </div>
-
-            <div className="postcardReplyBlock">
-              <p className="postcardReplyLabel">ご卒業年度</p>
-              <div className="postcardReplyLine" />
-            </div>
-
-            <div className="postcardReplyBlock">
-              <p className="postcardReplyLabel">ご連絡先（任意）</p>
-              <div className="postcardReplyLine" />
-              <div className="postcardReplyLine" />
-            </div>
-
-            <div className="postcardReplyBlock">
-              <p className="postcardReplyLabel">メッセージ・近況など（任意）</p>
-              <div className="postcardReplyArea">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <div className="postcardReplyLine" key={i} />
-                ))}
-              </div>
-            </div>
-
-            <p className="postcardReplyDeadline">
-              ご返送締切：{rsvp.deadline}
-            </p>
           </div>
 
           <div className="postcardDecorLine postcardDecorLineTop" aria-hidden="true" />
           <div className="postcardDecorLine postcardDecorLineBottom" aria-hidden="true" />
+          <div className="postcardDecorLeaf postcardDecorLeafTR" aria-hidden="true">🍂</div>
         </div>
       </div>
 

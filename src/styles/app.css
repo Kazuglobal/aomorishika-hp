@@ -1297,6 +1297,69 @@
   border-top: 1px solid var(--border);
 }
 
+/* ── QR reply card ── */
+.postcardQrBody {
+  align-items: center;
+}
+
+.postcardQrCenter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.postcardQrFrame {
+  padding: 0.65rem;
+  background: #fefaf3;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(122, 75, 34, 0.1);
+}
+
+.postcardQrCaption {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  text-align: center;
+  line-height: 1.7;
+  font-family: var(--font-jp);
+}
+
+.postcardQrUrl {
+  font-size: 0.68rem;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.postcardQrMeta {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.postcardQrMetaRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.72rem;
+}
+
+.postcardQrMetaLabel {
+  color: var(--text-soft);
+}
+
+.postcardQrMetaValue {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
 /* ── Address card (往信表面) ── */
 .postcardAddressCard {
   position: relative;

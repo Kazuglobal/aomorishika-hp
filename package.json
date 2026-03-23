@@ -18,6 +18,7 @@
     "verify:playwright:mobile": "npx --yes @playwright/cli@latest -s=task8 resize 390 844 && npx --yes @playwright/cli@latest -s=task8 screenshot --full-page --filename output/playwright/local-autumn-mobile.png"
   },
   "dependencies": {
+    "qrcode.react": "^4.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
