@@ -1,6 +1,6 @@
 .posterShell {
   min-height: 100vh;
-  padding: 0.85rem 1rem 1rem;
+  padding: 0.85rem 1rem 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -38,7 +38,7 @@
   object-fit: contain;
 }
 
-/* Top label and main rails */
+/* ─── Top label ─── */
 .topBar {
   max-width: 1280px;
   margin: 0 auto 0.5rem;
@@ -52,6 +52,7 @@
   text-transform: uppercase;
 }
 
+/* ─── Poster grid ─── */
 .posterGrid {
   max-width: 1280px;
   margin: 0 auto;
@@ -92,7 +93,7 @@
   gap: 1.15rem;
 }
 
-/* Shared paper surfaces */
+/* ─── Shared paper surfaces ─── */
 .heroPanel,
 .seasonPanel,
 .accessPanel,
@@ -268,10 +269,10 @@
 
 .bodyCopy {
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
   font-size: 0.98rem;
-  line-height: 1.82;
-  letter-spacing: 0.04em;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
 }
 
 .socialPill {
@@ -288,6 +289,12 @@
   letter-spacing: 0.04em;
   color: inherit;
   text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.socialPill:hover {
+  background: rgba(185, 135, 45, 0.1);
+  border-color: var(--accent);
 }
 
 .socialPillIcon {
@@ -302,7 +309,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .seasonPosterTitle {
@@ -316,10 +323,18 @@
   max-width: 8.6em;
   font-family: var(--font-jp);
   font-size: clamp(2.25rem, 2.8vw, 3.5rem);
-  line-height: 1.18;
+  line-height: 1.22;
   letter-spacing: 0.12em;
   font-weight: 700;
   text-wrap: balance;
+}
+
+/* Decorative divider in season panel */
+.seasonDivider {
+  width: 4rem;
+  height: 1px;
+  background: var(--border-strong);
+  flex-shrink: 0;
 }
 
 /* Right column: access and QR */
@@ -372,7 +387,7 @@
 
 .accessList dd {
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.6;
   letter-spacing: 0.04em;
 }
 
@@ -384,20 +399,311 @@
 
 .qrLabel {
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-jp);
   font-size: 1.05rem;
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.qrCtaButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.2rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  transition: background 0.2s, color 0.2s;
+}
+
+.qrCtaButton:hover {
+  background: #fff;
+  color: var(--accent);
+}
+
+.qrCtaIcon {
+  font-size: 1rem;
 }
 
 .attendanceFrame {
   width: 100%;
-  min-height: 37.5rem;
-  border: 0;
+  min-height: 22rem;
+  border: 1px solid var(--border);
   border-radius: 0.75rem;
   background: rgba(255, 255, 255, 0.9);
 }
 
+/* ─── Shared section header ─── */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.2rem;
+}
+
+.sectionRule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+
+.sectionHeaderText {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sectionEyebrow {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+/* ─── Gallery section ─── */
+.gallerySection {
+  max-width: 1280px;
+  margin: 2.5rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.gallerySectionInner {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2.2rem 2.2rem;
+}
+
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.galleryCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.galleryPhotoFrame {
+  aspect-ratio: 4 / 3;
+  border: 2px solid rgba(122, 75, 34, 0.38);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: rgba(255, 249, 240, 0.86);
+  padding: 0.55rem;
+  box-shadow: 0 4px 14px rgba(122, 75, 34, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.galleryPhotoFrame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(122, 75, 34, 0.18);
+}
+
+.galleryPhotoInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.galleryCell--1 .galleryPhotoInner { background: linear-gradient(135deg, #f5e0b8, #d4a060); }
+.galleryCell--2 .galleryPhotoInner { background: linear-gradient(135deg, #e8d4a0, #c08840); }
+.galleryCell--3 .galleryPhotoInner { background: linear-gradient(135deg, #f2e8cc, #d8a848); }
+.galleryCell--4 .galleryPhotoInner { background: linear-gradient(135deg, #ead8a8, #c89050); }
+.galleryCell--5 .galleryPhotoInner { background: linear-gradient(135deg, #f0ddb4, #cc9848); }
+.galleryCell--6 .galleryPhotoInner { background: linear-gradient(135deg, #ecd4a4, #d0a050); }
+
+.galleryPhotoOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 245, 225, 0.18);
+}
+
+.galleryPhotoMark {
+  font-size: 2.2rem;
+  opacity: 0.4;
+  color: rgba(122, 75, 34, 0.6);
+  user-select: none;
+}
+
+.galleryCellMeta {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.galleryCaption {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.galleryYear {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+}
+
+/* ─── RSVP section ─── */
+.rsvpSection {
+  max-width: 1280px;
+  margin: 1.8rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.rsvpInner {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2.2rem 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rsvpContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.rsvpBody {
+  margin: 0;
+  max-width: 36rem;
+  text-align: center;
+  font-family: var(--font-jp);
+  font-size: 1.05rem;
+  line-height: 2;
+  letter-spacing: 0.06em;
+  color: var(--text-main);
+  white-space: pre-line;
+}
+
+.rsvpDeadline {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+}
+
+.rsvpDeadlineLabel {
+  font-weight: 700;
+}
+
+.rsvpButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.05rem 2.8rem;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-jp);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 6px 22px rgba(185, 135, 45, 0.38);
+  transition: background 0.22s, color 0.22s, box-shadow 0.22s, transform 0.18s;
+}
+
+.rsvpButton:hover {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 8px 28px rgba(185, 135, 45, 0.28);
+  transform: translateY(-2px);
+}
+
+.rsvpButtonIcon {
+  font-size: 1.1rem;
+}
+
+.rsvpFrameWrap {
+  width: 100%;
+  max-width: 52rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rsvpFrameLabel {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+.rsvpFrame {
+  width: 100%;
+  min-height: 42rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Footer ─── */
+.siteFooter {
+  max-width: 1280px;
+  margin: 2rem auto 0;
+  padding: 1.8rem 1rem 2rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.siteFooterText {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+/* ─── Mobile ─── */
 @media (max-width: 840px) {
   .posterShell {
     padding: 0 0.55rem 0.8rem;
@@ -532,9 +838,9 @@
   }
 
   .bodyCopy {
-    gap: 0.38rem;
-    font-size: 0.78rem;
-    line-height: 1.58;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.75;
   }
 
   .socialPill {
@@ -555,7 +861,7 @@
   .seasonHeading {
     max-width: 7.1em;
     font-size: clamp(1.9rem, 8.5vw, 2.8rem);
-    line-height: 1.14;
+    line-height: 1.18;
     letter-spacing: 0.1em;
   }
 
@@ -589,7 +895,7 @@
 
   .accessList dd {
     font-size: 0.9rem;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   .qrPanel {
@@ -598,12 +904,12 @@
   }
 
   .qrLabel {
-    font-size: 0.88rem;
+    font-size: 0.92rem;
     line-height: 1.45;
   }
 
   .attendanceFrame {
-    min-height: 32rem;
+    min-height: 20rem;
   }
 
   .floatingLeavesLayerDesktop {
@@ -620,5 +926,80 @@
 
   .posterGrid {
     z-index: 1;
+  }
+
+  /* Gallery mobile */
+  .gallerySection {
+    margin: 1.5rem auto 0;
+    padding: 0 0.55rem;
+  }
+
+  .gallerySectionInner {
+    padding: 1.5rem 1rem 1.2rem;
+  }
+
+  .sectionHeader {
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .galleryCaption {
+    font-size: 0.78rem;
+  }
+
+  /* RSVP mobile */
+  .rsvpSection {
+    margin: 1.2rem auto 0;
+    padding: 0 0.55rem;
+  }
+
+  .rsvpInner {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .rsvpBody {
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .rsvpButton {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .rsvpFrame {
+    min-height: 32rem;
+  }
+
+  /* Footer mobile */
+  .siteFooter {
+    margin: 1.2rem auto 0;
+    padding: 1.2rem 1rem 1.5rem;
+  }
+
+  .siteFooterText {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .galleryGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .galleryPhotoFrame {
+    aspect-ratio: 16 / 9;
   }
 }
