@@ -1,0 +1,9 @@
+- [ ] Run `npm run verify:reference` against `vite preview` on port `4173`
+- [ ] Confirm `npm run build` passes before capture
+- [ ] Confirm `npm run test` passes before capture
+- [ ] Confirm `npm run verify:playwright:desktop` saves `output/playwright/local-autumn-desktop.png`
+- [ ] Confirm `npm run verify:playwright:mobile` saves `output/playwright/local-autumn-mobile.png`
+- [ ] Compare `output/playwright/local-autumn-desktop.png` against `output/playwright/autumn-reference.png`
+- [ ] Compare `output/playwright/local-autumn-mobile.png` against `output/playwright/autumn-reference-mobile.png`
+- [ ] Record the latest verified screenshots in `output/playwright/local-autumn-desktop.png`
+- [ ] Record the latest verified screenshots in `output/playwright/local-autumn-mobile.png`

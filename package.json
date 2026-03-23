@@ -1,0 +1,35 @@
+{
+  "name": "aomorishika-hp",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:verify": "vite --port 4173 --strictPort",
+    "preview:verify": "vite preview --port 4173 --strictPort",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "verify": "npm run test && npm run build",
+    "verify:reference": "node -e \"const {spawn}=require('node:child_process'); const {setTimeout:delay}=require('node:timers/promises'); const npmCmd=process.platform==='win32'?'npm.cmd':'npm'; const useShell=process.platform==='win32'; const port=4173; const baseUrl='http://localhost:'+port; const run=(cmd,args)=>new Promise((resolve,reject)=>{const child=spawn(cmd,args,{stdio:'inherit',shell:useShell}); child.on('error',reject); child.on('exit',code=>code===0?resolve():reject(new Error(cmd+' '+args.join(' ')+' exited with code '+code)));}); const assertPortFree=async()=>{try{const response=await fetch(baseUrl,{method:'GET'}); if(response.ok||response.status<500){throw new Error('Port '+port+' is already in use. Stop the process using '+baseUrl+' and rerun.');}}catch(error){if(!(error instanceof TypeError)){throw error;}}}; const waitForServer=async()=>{for(let i=0;i<30;i+=1){try{const response=await fetch(baseUrl,{method:'GET'}); if(response.ok){return;}}catch{} await delay(1000);} throw new Error('Preview server did not become healthy at '+baseUrl+' within 30 seconds. Stop here and inspect the preview logs.');}; (async()=>{await assertPortFree(); await run(npmCmd,['run','build']); await run(npmCmd,['run','test']); const server=spawn(npmCmd,['run','preview:verify'],{stdio:'inherit',shell:useShell}); try{await waitForServer(); await run(npmCmd,['run','verify:playwright:open']); await run(npmCmd,['run','verify:playwright:desktop']); await run(npmCmd,['run','verify:playwright:mobile']);} finally {server.kill(); await new Promise(resolve=>server.on('close',resolve));}})().catch(error=>{console.error(error); process.exit(1);});\"",
+    "verify:playwright:open": "npx --yes @playwright/cli@latest -s=task8 open http://localhost:4173",
+    "verify:playwright:desktop": "npx --yes @playwright/cli@latest -s=task8 screenshot --full-page --filename output/playwright/local-autumn-desktop.png",
+    "verify:playwright:mobile": "npx --yes @playwright/cli@latest -s=task8 resize 390 844 && npx --yes @playwright/cli@latest -s=task8 screenshot --full-page --filename output/playwright/local-autumn-mobile.png"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^29.0.1",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}
