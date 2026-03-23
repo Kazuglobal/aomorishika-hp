@@ -1,15 +1,18 @@
 import { FloatingLeaves } from "./components/FloatingLeaves";
+import { FallingLeaves } from "./components/FallingLeaves";
 import { AccessPanel } from "./components/AccessPanel";
 import { HeroPanel } from "./components/HeroPanel";
 import { IntroPanel } from "./components/IntroPanel";
-import { QrPanel } from "./components/QrPanel";
 import { SeasonMessagePanel } from "./components/SeasonMessagePanel";
 import { TopBar } from "./components/TopBar";
+import { GalleryPanel } from "./components/GalleryPanel";
+import { RsvpPanel } from "./components/RsvpPanel";
 import { eventPageContent } from "./data/eventPageContent";
 
 export default function App() {
   return (
     <main className="posterShell">
+      <FallingLeaves />
       <FloatingLeaves />
       <TopBar label={eventPageContent.brand.topLabel} />
       <section className="posterGrid" aria-label="同窓会総会記念パーティーの案内">
@@ -29,9 +32,25 @@ export default function App() {
         </div>
         <div className="posterColumn posterColumnRight">
           <AccessPanel access={eventPageContent.access} />
-          <QrPanel links={eventPageContent.links} />
         </div>
       </section>
+
+      <GalleryPanel
+        heading={eventPageContent.gallery.heading}
+        subheading={eventPageContent.gallery.subheading}
+        items={[...eventPageContent.gallery.items]}
+      />
+
+      <RsvpPanel
+        links={eventPageContent.links}
+        rsvp={eventPageContent.rsvp}
+      />
+
+      <footer className="siteFooter">
+        <p className="siteFooterText">
+          © {eventPageContent.event.dateYear} {eventPageContent.brand.japaneseName} {eventPageContent.brand.subheading}
+        </p>
+      </footer>
     </main>
   );
 }
