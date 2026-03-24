@@ -7,12 +7,16 @@ export const eventPageContent = {
   },
   event: {
     eyebrow: "2026 ALUMNI PARTY",
-    title: "同窓会総会記念・\nパーティー",
+    title: "同窓会総会記念・パーティー",
     dateYear: "2026",
     date: "11.14",
     weekday: "土",
     time: "開催時間はご案内にてお知らせします",
     venue: "アップルパレス青森",
+    calendarTitle: "青森歯科医療専門学校 歯科衛生士科同窓会 総会・パーティー",
+    calendarStart: "20261114",
+    calendarEnd: "20261115",
+    calendarLocation: "アップルパレス青森（青森県青森市本町5丁目1-5）",
   },
   intro: {
     body:
@@ -31,11 +35,12 @@ export const eventPageContent = {
     venueLabel: "アップルパレス青森",
     address: "〒030-0802 青森県青森市本町5丁目1-5",
     phone: "017-723-5610",
+    parking: "会場周辺に有料駐車場あり（近隣コインパーキング利用可）",
   },
   links: {
     label: "出欠フォームはこちら",
-    embedUrl:
-      "https://keen-whale-2c2.notion.site/ebd//32b904b13bcf4ddcb8753262b2e7fadc",
+    // GASデプロイ後のウェブアプリURLを設定してください（gas/Code.gs 参照）
+    gasFormUrl: "https://script.google.com/macros/s/AKfycbxoJWXA3nWGhSH7e9bqKOc0zhT5UvRPTuNpCDFlB8iIo2MEAYMz4Rp7D2mX0GNFwFiZDA/exec",
     iframeTitle: "青森歯科医療専門学校歯科衛生士科同窓会 出欠フォーム",
   },
   gallery: {
@@ -56,7 +61,35 @@ export const eventPageContent = {
     body: "ご出席・欠席のご連絡をお願いいたします。\n下記のボタンよりフォームにアクセスし、ご回答をお願いいたします。",
     buttonLabel: "出欠フォームへ進む",
     deadline: "2026年10月1日（木）",
+    deadlineIso: "2026-10-01T23:59:59",
+    shareText: "【青森歯科医療専門学校 歯科衛生士科同窓会】2026年11月14日(土) アップルパレス青森にて同窓会パーティーを開催します！ぜひご参加ください。",
   },
+  faq: [
+    {
+      question: "服装はどのようなものが適切ですか？",
+      answer: "平服でお越しください。特に服装の制限はありませんが、パーティーにふさわしいカジュアルフォーマルを目安にしていただけると幸いです。",
+    },
+    {
+      question: "お子様連れでの参加はできますか？",
+      answer: "大変恐れ入りますが、会場の都合上、当日はお子様連れでのご参加はご遠慮いただいております。ご理解のほどよろしくお願い申し上げます。",
+    },
+    {
+      question: "参加費はいくらですか？",
+      answer: "参加費については、ご案内状にてお知らせいたします。詳細が決まり次第、別途ご連絡いたします。",
+    },
+    {
+      question: "欠席の場合も連絡が必要ですか？",
+      answer: "はい、準備の都合上、欠席の場合もフォームよりご回答をお願いいたします。締切は2026年10月1日（木）です。",
+    },
+    {
+      question: "会場への駐車場はありますか？",
+      answer: "会場周辺に有料のコインパーキングがございます。公共交通機関のご利用もぜひご検討ください。青森駅から徒歩約15分です。",
+    },
+    {
+      question: "当日の緊急連絡先を教えてください。",
+      answer: "当日はアップルパレス青森（017-723-5610）までご連絡ください。また、ご案内状に担当者の連絡先も記載いたします。",
+    },
+  ],
   assets: {
     logo: "/assets/logo-placeholder.svg",
     heroIllustration: "/assets/hero-placeholder.svg",

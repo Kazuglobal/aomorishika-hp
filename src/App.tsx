@@ -7,6 +7,7 @@ import { SeasonMessagePanel } from "./components/SeasonMessagePanel";
 import { TopBar } from "./components/TopBar";
 import { GalleryPanel } from "./components/GalleryPanel";
 import { RsvpPanel } from "./components/RsvpPanel";
+import { FaqPanel } from "./components/FaqPanel";
 import { eventPageContent } from "./data/eventPageContent";
 
 export default function App() {
@@ -15,25 +16,25 @@ export default function App() {
       <FallingLeaves />
       <FloatingLeaves />
       <TopBar label={eventPageContent.brand.topLabel} />
-      <section className="posterGrid" aria-label="同窓会総会記念パーティーの案内">
-        <div className="posterColumn posterColumnLeft">
+      <div className="mainStack">
+        <div className="sectionHero">
           <HeroPanel
             assets={eventPageContent.assets}
             brand={eventPageContent.brand}
             event={eventPageContent.event}
           />
-          <IntroPanel intro={eventPageContent.intro} />
         </div>
-        <div className="posterColumn posterColumnCenter">
+        <div className="sectionSeason">
           <SeasonMessagePanel
             event={eventPageContent.event}
             message={eventPageContent.message}
           />
+          <IntroPanel intro={eventPageContent.intro} />
         </div>
-        <div className="posterColumn posterColumnRight">
+        <div className="sectionAccess">
           <AccessPanel access={eventPageContent.access} />
         </div>
-      </section>
+      </div>
 
       <GalleryPanel
         heading={eventPageContent.gallery.heading}
@@ -41,9 +42,12 @@ export default function App() {
         items={[...eventPageContent.gallery.items]}
       />
 
+      <FaqPanel items={eventPageContent.faq} />
+
       <RsvpPanel
         links={eventPageContent.links}
         rsvp={eventPageContent.rsvp}
+        event={eventPageContent.event}
       />
 
       <footer className="siteFooter">

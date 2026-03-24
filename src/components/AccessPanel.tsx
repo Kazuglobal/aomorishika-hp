@@ -4,6 +4,7 @@ type AccessPanelProps = {
     venueLabel: string;
     address: string;
     phone: string;
+    parking: string;
   };
 };
 
@@ -44,6 +45,13 @@ export function AccessPanel({ access }: AccessPanelProps) {
         <div>
           <dt>電話番号</dt>
           <dd>{access.phone}</dd>
+        </div>
+        <div>
+          <dt>駐車場</dt>
+          <dd className="accessParkingNote">
+            <span className="accessParkingIcon" aria-hidden="true">🅿</span>
+            {access.parking}
+          </dd>
         </div>
       </dl>
     </section>

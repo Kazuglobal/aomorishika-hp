@@ -21,19 +21,21 @@ type HeroPanelProps = {
 export function HeroPanel({ assets, brand, event }: HeroPanelProps) {
   return (
     <section className="heroPanel">
-      <div className="brandLockup">
-        <p className="brandSubheading">{brand.subheading}</p>
-        <div className="brandRow">
-          <h1 className="brandJapanese">{brand.japaneseName}</h1>
-          <p className="brandEnglish">{brand.englishName}</p>
+      <div className="heroBrandZone">
+        <div className="brandLockup">
+          <p className="brandSubheading">{brand.subheading}</p>
+          <div className="brandRow">
+            <h1 className="brandJapanese">{brand.japaneseName}</h1>
+            <p className="brandEnglish">{brand.englishName}</p>
+          </div>
         </div>
       </div>
-      <div className="heroBadge" aria-label={event.eyebrow}>
-        <span className="heroBadgeArc" />
-        <span className="heroBadgeLabel">{event.eyebrow}</span>
-        <span className="heroBadgeArc heroBadgeArcBottom" />
-      </div>
       <div className="heroTitleBlock">
+        <div className="heroBadge" aria-label={event.eyebrow}>
+          <span className="heroBadgeArc" />
+          <span className="heroBadgeLabel">{event.eyebrow}</span>
+          <span className="heroBadgeArc heroBadgeArcBottom" />
+        </div>
         <h2 className="heroTitle">{event.title}</h2>
         <div className="heroDateRow">
           <span className="heroDateYear">{event.dateYear}</span>

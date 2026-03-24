@@ -52,44 +52,223 @@
   text-transform: uppercase;
 }
 
-/* ─── Poster grid ─── */
-.posterGrid {
+/* ─── Main vertical stack ─── */
+.mainStack {
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionHero,
+.sectionSeason,
+.sectionAccess {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
-  gap: 0;
   border: 1px solid var(--border);
   background: var(--panel-bg);
   box-shadow: var(--shadow);
 }
 
-.posterColumn {
+.sectionSeason,
+.sectionAccess {
+  border-top: none;
+}
+
+/* ─── Hero section: grid layout on desktop ─── */
+.sectionHero .heroPanel {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  grid-template-rows: auto 1fr;
+  min-height: 360px;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+/* Base: Organization identity (standalone panels etc.) */
+.heroBrandZone {
+  flex: 0 0 260px;
   display: flex;
   flex-direction: column;
-  min-height: 672px;
-  background: linear-gradient(180deg, rgba(255, 252, 245, 0.32), rgba(255, 241, 216, 0.04));
+  justify-content: flex-start;
+  gap: 1.2rem;
+  padding: 2.5rem 2.2rem 2.5rem 2.8rem;
+  border-right: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
 }
 
-.posterColumn + .posterColumn {
+/* Desktop: brand strip above event info */
+.sectionHero .heroBrandZone {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  flex: unset;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  border-right: none;
+  border-bottom: 1px solid var(--border);
+  padding: 1.8rem 4.5rem;
+}
+
+/* Vertical lockup: subheading / school name + english */
+.sectionHero .brandLockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.sectionHero .brandRow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  justify-content: center;
+}
+
+.sectionHero .heroBrandZone .brandJapanese {
+  font-size: clamp(1.4rem, 1.8vw, 2rem);
+}
+
+.sectionHero .brandEnglish {
+  width: auto;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+/* badge is now in the center zone — centered */
+.sectionHero .heroBadge {
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Center: Main event info — the focal point */
+.sectionHero .heroTitleBlock {
+  grid-column: 2;
+  grid-row: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4.5rem;
+  gap: 0;
+  text-align: center;
+}
+
+.sectionHero .heroTitle {
+  font-size: clamp(2.8rem, 4.2vw, 5rem);
+  line-height: 1.1;
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+.sectionHero .heroTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.sectionHero .heroDateRow {
+  padding-bottom: 2rem;
+  gap: 0.55rem;
+  position: relative;
+}
+
+.sectionHero .heroDateRow::after {
+  content: '';
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.sectionHero .heroDateValue {
+  font-size: clamp(4.5rem, 5.5vw, 7rem);
+}
+
+/* Venue: shown prominently, after the date */
+.sectionHero .heroVenue {
+  order: 3;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+  padding-bottom: 0.6rem;
+}
+
+/* Time: subtle secondary info */
+.sectionHero .heroMeta {
+  order: 4;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  letter-spacing: 0.05em;
+}
+
+/* Right: Visual accent */
+.sectionHero .heroEmblemWrap {
+  grid-column: 3;
+  grid-row: 2;
+  flex: unset;
+  margin-top: 0;
+  width: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
   border-left: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
 }
 
-/* Left column: brand and intro */
-.posterColumnLeft {
-  padding: 1.9rem 1.65rem 1.55rem;
-  gap: 1.45rem;
+/* ─── Season section: centered, elegant ─── */
+.sectionSeason .seasonPanel {
+  border: none;
+  background: none;
+  box-shadow: none;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 2rem 2rem;
 }
 
-.posterColumnCenter {
-  padding: 1.55rem 1.55rem 1.4rem;
+.sectionSeason .introPanel {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  justify-items: center;
 }
 
-.posterColumnRight {
-  padding: 1.45rem 1.45rem 1.35rem;
-  gap: 1.15rem;
+.sectionSeason .introPanel .bodyCopy {
+  text-align: center;
+}
+
+/* ─── Access section: map left, info right ─── */
+.sectionAccess .accessPanel {
+  border: none;
+  background: none;
+  box-shadow: none;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  padding: 2rem 2.5rem;
+  align-items: start;
+}
+
+.sectionAccess .mapFrame {
+  min-height: 20rem;
 }
 
 /* ─── Shared paper surfaces ─── */
@@ -190,7 +369,7 @@
 
 .heroTitle {
   margin: 0;
-  max-width: 7.2em;
+  max-width: none;
   font-family: var(--font-jp);
   font-size: clamp(2.2rem, 2.5vw, 3.45rem);
   line-height: 1.12;
@@ -757,54 +936,59 @@
     font-size: 1.2rem;
   }
 
-  .posterColumn {
-    min-height: 580px;
+  .heroBrandZone {
+    flex: 0 0 210px;
+    padding: 2rem 1.6rem 2rem 2rem;
+    gap: 1rem;
   }
 
-  .posterColumnLeft {
-    padding: 1.4rem 1.2rem 1.2rem;
-    gap: 1.1rem;
+  .sectionHero .heroBrandZone {
+    flex: unset;
+    padding: 1.1rem 2.8rem;
   }
 
-  .posterColumnCenter {
-    padding: 1.2rem 1.1rem 1.1rem;
+  .sectionHero .heroTitleBlock {
+    padding: 2.2rem 2.8rem;
   }
 
-  .posterColumnRight {
-    padding: 1.1rem 1.1rem 1.05rem;
+  .sectionHero .heroTitle {
+    font-size: clamp(2.2rem, 3.2vw, 3.8rem);
+    padding-bottom: 1.6rem;
   }
 
-  .heroPanel {
-    gap: 0.75rem;
+  .sectionHero .heroDateValue {
+    font-size: clamp(3.5rem, 4.5vw, 5.5rem);
+  }
+
+  .sectionHero .heroPanel {
+    grid-template-columns: 130px 1fr 130px;
+  }
+
+  .sectionHero .heroEmblemWrap {
+    flex: unset;
+    width: auto;
+    padding: 1.5rem 1rem;
   }
 
   .brandJapanese {
     font-size: clamp(1.3rem, 1.6vw, 1.75rem);
   }
 
-  .heroTitle {
-    font-size: clamp(1.85rem, 2.2vw, 2.8rem);
-  }
-
-  .heroDateValue {
-    font-size: clamp(2.7rem, 2.9vw, 3.8rem);
-  }
-
-  .heroEmblemWrap {
-    width: min(80%, 14rem);
-  }
-
-  .seasonPanel {
-    padding: 1.3rem 1.1rem 1.2rem;
-    gap: 1rem;
+  .sectionSeason .seasonPanel {
+    padding: 2.2rem 1.8rem 1.8rem;
   }
 
   .seasonHeading {
     font-size: clamp(1.85rem, 2.4vw, 2.9rem);
   }
 
+  .sectionAccess .accessPanel {
+    padding: 1.8rem 2rem;
+    gap: 1.5rem;
+  }
+
   .mapFrame {
-    min-height: 13rem;
+    min-height: 18rem;
   }
 
   .gallerySection {
@@ -831,60 +1015,181 @@
     display: none;
   }
 
-  .posterGrid {
-    max-width: 100%;
+  .sectionHero,
+  .sectionSeason,
+  .sectionAccess {
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .sectionSeason,
+  .sectionAccess {
+    border-top: none;
+  }
+
+  /* Hero: restore vertical layout on mobile */
+  .sectionHero .heroPanel {
     display: flex;
     flex-direction: column;
-    gap: 0.72rem;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
+    align-items: center;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
-  .posterColumn {
-    min-height: auto;
-    background: transparent;
-  }
-
-  .posterColumn + .posterColumn {
-    border-left: 0;
-  }
-
-  .posterColumnLeft,
-  .posterColumnCenter,
-  .posterColumnRight {
+  .heroBrandZone {
+    flex: unset;
+    flex-direction: column;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
     padding: 0;
-    gap: 0.72rem;
+    min-width: auto;
+    width: 100%;
+    gap: 0.5rem;
+    background: none;
   }
 
-  .posterColumnLeft {
-    justify-content: flex-start;
+  /* Center brand text on mobile */
+  .sectionHero .brandLockup {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .sectionHero .brandRow {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sectionHero .brandEnglish {
+    text-align: center;
+  }
+
+  .sectionHero .heroTitleBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .sectionHero .heroTitle::after,
+  .sectionHero .heroDateRow::after {
+    display: none;
+  }
+
+  .sectionHero .heroBadge {
+    margin-bottom: 0.1rem;
+  }
+
+  .sectionHero .heroTitle {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+    padding-bottom: 0;
+    line-height: 1.15;
+  }
+
+  .sectionHero .heroDateRow {
+    padding-bottom: 0;
+    margin-top: 0.3rem;
+    gap: 0.35rem 0.45rem;
+  }
+
+  .sectionHero .heroDateValue {
+    font-size: clamp(3rem, 17vw, 4.2rem);
+  }
+
+  /* venue: prominent on mobile too */
+  .sectionHero .heroVenue {
+    order: 3;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding-bottom: 0;
+    border-top: none;
+    margin-top: 0.2rem;
+  }
+
+  .sectionHero .heroMeta {
+    order: 4;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+
+  .sectionHero .heroEmblemWrap {
+    flex: unset;
+    border-left: none;
+    width: min(72%, 11rem);
+    padding: 0;
+    background: none;
+    margin-top: 0.5rem;
+  }
+
+  /* Season: restore card style on mobile */
+  .sectionSeason .seasonPanel {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    max-width: 100%;
+    padding: 1.2rem 1rem 1.05rem;
+  }
+
+  .sectionSeason .introPanel {
+    max-width: 100%;
+    padding: 0 0.6rem;
+    border-top: none;
+    text-align: left;
+    justify-items: start;
+  }
+
+  .sectionSeason .introPanel .bodyCopy {
+    text-align: left;
+  }
+
+  /* Access: restore single-column on mobile */
+  .sectionAccess .accessPanel {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
   .heroPanel {
-    min-height: calc(100svh - 1.1rem);
-    padding: 1.4rem 0.95rem 1rem;
-    gap: 0.78rem;
-    justify-content: center;
+    min-height: 100svh;
+    padding: 0 0.95rem 1.5rem;
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  .heroBrandZone {
+    padding: 1.2rem 0 1rem;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.4rem;
+    width: 100%;
   }
 
   .brandLockup {
-    gap: 0.15rem;
+    gap: 0.1rem;
   }
 
   .brandSubheading {
-    font-size: 0.76rem;
-    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
   }
 
   .brandRow {
     flex-direction: column;
     align-items: center;
-    gap: 0.1rem;
+    gap: 0.05rem;
   }
 
   .brandJapanese {
-    font-size: clamp(1.3rem, 6.5vw, 1.9rem);
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }
@@ -1120,5 +1425,709 @@
 
   .galleryPhotoFrame {
     aspect-ratio: 16 / 9;
+  }
+}
+
+/* ─── Parking note in access list ─── */
+.accessParkingNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.accessParkingIcon {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--accent);
+}
+
+/* ─── Countdown timer ─── */
+.countdownWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.4rem 2rem;
+  background: linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(255, 238, 205, 0.88));
+  border: 1.5px solid var(--border-strong);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px rgba(185, 135, 45, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.countdownWrap--urgent {
+  border-color: #c0392b;
+  box-shadow: 0 4px 24px rgba(192, 57, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.countdownWrap--urgent .countdownNum {
+  color: #c0392b;
+}
+
+.countdownLabel {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+.countdownLabelDeadline {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.countdownLabelSuffix {
+  margin-left: 0.3em;
+}
+
+.countdownBlocks {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.countdownBlockWrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.countdownBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.2rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.55rem 0.35rem;
+  box-shadow: 0 2px 8px rgba(122, 75, 34, 0.08);
+}
+
+.countdownNum {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownUnit {
+  font-family: var(--font-jp);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  margin-top: 0.2rem;
+}
+
+.countdownSep {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--border-strong);
+  line-height: 1;
+  padding-bottom: 1rem;
+  align-self: center;
+}
+
+.countdownExpired {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+/* ─── RSVP action row (LINE + Calendar) ─── */
+.rsvpActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.rsvpSubButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-jp);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.18s, box-shadow 0.2s;
+}
+
+.rsvpSubButton:hover {
+  transform: translateY(-2px);
+}
+
+.rsvpSubButton--line {
+  background: #06c755;
+  color: #fff;
+  border-color: #06c755;
+  box-shadow: 0 4px 16px rgba(6, 199, 85, 0.3);
+}
+
+.rsvpSubButton--line:hover {
+  background: #05b04b;
+  border-color: #05b04b;
+  box-shadow: 0 6px 20px rgba(6, 199, 85, 0.38);
+}
+
+.rsvpSubButton--calendar {
+  background: rgba(255, 248, 232, 0.9);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 14px rgba(122, 75, 34, 0.1);
+}
+
+.rsvpSubButton--calendar:hover {
+  background: rgba(185, 135, 45, 0.08);
+  border-color: var(--accent);
+}
+
+.rsvpSubButtonIcon {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* ─── Notion iframe styled card ─── */
+.notionFormWrap {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(122, 75, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: rgba(255, 253, 247, 0.98);
+}
+
+.notionFormHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  background: linear-gradient(90deg, rgba(255, 242, 210, 0.98), rgba(255, 249, 232, 0.96));
+  border-bottom: 1px solid var(--border);
+}
+
+.notionFormHeaderDot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.notionFormHeaderDot:nth-child(1) { background: #ff6058; }
+.notionFormHeaderDot:nth-child(2) { background: #ffbd2e; }
+.notionFormHeaderDot:nth-child(3) { background: #28c840; }
+
+.notionFormHeaderTitle {
+  margin: 0;
+  margin-left: 0.5rem;
+  font-family: var(--font-jp);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  flex: 1;
+  text-align: center;
+  padding-right: 2rem;
+}
+
+.notionFrameOuter {
+  position: relative;
+}
+
+/* Notionツールバー（「Notionをすぐ使う」ボタン等）を隠すオーバーレイ */
+.notionFrameCover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.notionFrame {
+  width: 100%;
+  min-height: 46rem;
+  border: none;
+  display: block;
+  background: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── FAQ section ─── */
+.faqSection {
+  max-width: 1280px;
+  margin: 1.8rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.faqInner {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2.2rem 2.2rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.faqItem {
+  border: 1.5px solid var(--border);
+  border-radius: 0.9rem;
+  background: rgba(255, 253, 248, 0.92);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.faqItem--open {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(185, 135, 45, 0.12);
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  font-family: var(--font-jp);
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
+}
+
+.faqQuestion:hover {
+  background: rgba(185, 135, 45, 0.05);
+}
+
+.faqQMark {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.faqQuestionText {
+  flex: 1;
+  font-weight: 700;
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.faqAnswer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem 1.05rem;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 249, 236, 0.6);
+}
+
+.faqAMark {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-top: 0.05rem;
+}
+
+.faqAnswerText {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+
+/* ─── FAQ + countdown mobile ─── */
+@media (max-width: 840px) {
+  .faqSection {
+    margin: 1.2rem auto 0;
+    padding: 0 0.55rem;
+  }
+
+  .faqInner {
+    padding: 1.5rem 1rem 1.2rem;
+  }
+
+  .faqQuestion {
+    font-size: 0.9rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .faqAnswer {
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+
+  .faqAnswerText {
+    font-size: 0.88rem;
+  }
+
+  .countdownWrap {
+    padding: 1rem 1.2rem;
+  }
+
+  .countdownBlock {
+    min-width: 2.6rem;
+    padding: 0.35rem 0.4rem 0.28rem;
+  }
+
+  .countdownNum {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .countdownSep {
+    font-size: 1.3rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .rsvpActionRow {
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .rsvpSubButton {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .notionFormWrap {
+    border-radius: 0.9rem;
+  }
+
+  .notionFrame {
+    min-height: 36rem;
+  }
+}
+
+/* ─── GAS 出欠フォーム ─── */
+.gasFormWrap {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(122, 75, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: rgba(255, 253, 247, 0.98);
+}
+
+.gasFormHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  background: linear-gradient(90deg, rgba(255, 242, 210, 0.98), rgba(255, 249, 232, 0.96));
+  border-bottom: 1px solid var(--border);
+}
+
+.gasFormHeaderTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+.gasForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2rem 2.8rem 2.4rem;
+}
+
+.gasFormRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gasFormFieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gasFormLabel {
+  font-family: var(--font-jp);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-base);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.gasFormRequired {
+  font-size: 0.72rem;
+  color: #c0392b;
+  letter-spacing: 0;
+}
+
+.gasFormOptional {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-soft);
+  letter-spacing: 0;
+  margin-left: 0.3rem;
+}
+
+.gasFormInput,
+.gasFormSelect,
+.gasFormTextarea {
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  color: var(--text-base);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.gasFormInput:focus,
+.gasFormSelect:focus,
+.gasFormTextarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(180, 120, 60, 0.15);
+}
+
+/* セレクト専用 */
+.gasFormSelect {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b6840' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+.gasFormTextarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+/* ラジオボタン */
+.gasFormRadioGroup {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gasFormRadioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-jp);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-base);
+  padding: 0.55rem 1.2rem 0.55rem 0.8rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.7);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.gasFormRadioLabel--selected {
+  border-color: var(--accent);
+  background: rgba(255, 242, 210, 0.9);
+}
+
+.gasFormRadio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.gasFormRadioMark {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.gasFormRadioLabel--selected .gasFormRadioMark--attend {
+  border-color: #2ecc71;
+  background: #2ecc71;
+}
+
+.gasFormRadioLabel--selected .gasFormRadioMark--absent {
+  border-color: #e74c3c;
+  background: #e74c3c;
+}
+
+/* エラー */
+.gasFormError {
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.25);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  margin: 0;
+}
+
+/* 送信ボタン */
+.gasFormSubmit {
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-dark, #8b5e3c), var(--accent, #b47a3c));
+  border: none;
+  border-radius: 2rem;
+  padding: 0.85rem 2.5rem;
+  cursor: pointer;
+  align-self: center;
+  min-width: 14rem;
+  transition: opacity 0.15s, transform 0.1s;
+  box-shadow: 0 4px 16px rgba(122, 75, 34, 0.2);
+}
+
+.gasFormSubmit:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.gasFormSubmit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 送信完了 */
+.gasFormSuccess {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  padding: 3rem 2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  background: rgba(255, 253, 247, 0.98);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gasFormSuccessIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(46, 204, 113, 0.3);
+}
+
+.gasFormSuccessTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-base);
+}
+
+.gasFormSuccessBody {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .gasForm {
+    padding: 1.4rem 1.2rem 1.8rem;
+    gap: 1.1rem;
+  }
+
+  .gasFormRadioGroup {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .gasFormSubmit {
+    min-width: 0;
+    width: 100%;
   }
 }
