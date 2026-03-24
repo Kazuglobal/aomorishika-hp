@@ -30,6 +30,7 @@ type FormState = {
   guest2Era: EraOption | "";
   guest2Year: string;
   privacyConsent: boolean;
+  website: string;
 };
 
 type SubmitStatus = "idle" | "sending" | "success" | "error";
@@ -112,6 +113,7 @@ function EraSelector({ name, selected, onChange }: EraSelectorProps) {
 }
 
 export function GasRsvpForm({ gasUrl, title }: Props) {
+  const [formOpenedAt] = useState(() => Date.now());
   const [form, setForm] = useState<FormState>({
     name: "",
     graduationEra: "",
@@ -130,6 +132,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
     guest2Era: "",
     guest2Year: "",
     privacyConsent: false,
+    website: "",
   });
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -167,7 +170,14 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
     try {
       const res = await fetch(gasUrl, {
         method: "POST",
-        body: JSON.stringify(form),
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...form,
+          submittedAt: formOpenedAt,
+        }),
       });
       const json = await res.json();
       if (json.success) {
@@ -202,6 +212,21 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
       </div>
 
       <form className="gasForm" onSubmit={handleSubmit} noValidate>
+        <input
+          autoComplete="off"
+          aria-hidden="true"
+          className="gasFormHoney"
+          name="website"
+          onChange={handleChange}
+          tabIndex={-1}
+          type="text"
+          value={form.website}
+        />
+        <input
+          name="submittedAt"
+          type="hidden"
+          value={String(formOpenedAt)}
+        />
         <section className="gasFormSection gasFormSection--green">
           <div className="gasFormSectionBar" aria-hidden="true" />
           <div className="gasFormSectionInner">
@@ -221,6 +246,8 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
               <input
                 className="gasFormInput"
                 id="gas-name"
+                autoComplete="name"
+                maxLength={80}
                 name="name"
                 onChange={handleChange}
                 placeholder="ご芳名"
@@ -246,6 +273,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
                       className="gasFormInput gasFormInput--year"
                       id="gas-graduation-year"
                       inputMode="numeric"
+                      maxLength={4}
                       name="graduationYear"
                       onChange={handleChange}
                       placeholder=""
@@ -256,6 +284,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
                     <input
                       className="gasFormInput gasFormInput--round"
                       inputMode="numeric"
+                      maxLength={3}
                       name="graduationRound"
                       onChange={handleChange}
                       placeholder=""
@@ -340,9 +369,12 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
               <input
                 className="gasFormInput"
                 id="gas-postal-code"
+                autoComplete="postal-code"
                 inputMode="numeric"
+                maxLength={8}
                 name="postalCode"
                 onChange={handleChange}
+                pattern="[0-9]{3}-?[0-9]{4}"
                 placeholder="〒"
                 type="text"
                 value={form.postalCode}
@@ -357,6 +389,8 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
               <input
                 className="gasFormInput"
                 id="gas-address"
+                autoComplete="street-address"
+                maxLength={200}
                 name="address"
                 onChange={handleChange}
                 placeholder="ご住所"
@@ -397,6 +431,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
               <textarea
                 className="gasFormTextarea"
                 id="gas-comment"
+                maxLength={1000}
                 name="comment"
                 onChange={handleChange}
                 rows={4}
@@ -432,6 +467,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
                     <input
                       className="gasFormInput"
                       id={`gas-${nameKey}`}
+                      maxLength={80}
                       name={nameKey}
                       onChange={handleChange}
                       placeholder="氏名"
@@ -450,6 +486,7 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
                     <input
                       className="gasFormInput gasFormInput--year"
                       inputMode="numeric"
+                      maxLength={4}
                       name={yearKey}
                       onChange={handleChange}
                       type="text"
