@@ -7,6 +7,7 @@ import { SeasonMessagePanel } from "./components/SeasonMessagePanel";
 import { TopBar } from "./components/TopBar";
 import { GalleryPanel } from "./components/GalleryPanel";
 import { RsvpPanel } from "./components/RsvpPanel";
+import { FaqPanel } from "./components/FaqPanel";
 import { eventPageContent } from "./data/eventPageContent";
 
 export default function App() {
@@ -41,9 +42,12 @@ export default function App() {
         items={[...eventPageContent.gallery.items]}
       />
 
+      <FaqPanel items={eventPageContent.faq} />
+
       <RsvpPanel
         links={eventPageContent.links}
         rsvp={eventPageContent.rsvp}
+        event={eventPageContent.event}
       />
 
       <footer className="siteFooter">

@@ -1122,3 +1122,411 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+/* ─── Parking note in access list ─── */
+.accessParkingNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.accessParkingIcon {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--accent);
+}
+
+/* ─── Countdown timer ─── */
+.countdownWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.4rem 2rem;
+  background: linear-gradient(135deg, rgba(255, 248, 232, 0.96), rgba(255, 238, 205, 0.88));
+  border: 1.5px solid var(--border-strong);
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px rgba(185, 135, 45, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.countdownWrap--urgent {
+  border-color: #c0392b;
+  box-shadow: 0 4px 24px rgba(192, 57, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.countdownWrap--urgent .countdownNum {
+  color: #c0392b;
+}
+
+.countdownLabel {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+.countdownLabelDeadline {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.countdownLabelSuffix {
+  margin-left: 0.3em;
+}
+
+.countdownBlocks {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.countdownBlockWrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.countdownBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.2rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.55rem 0.35rem;
+  box-shadow: 0 2px 8px rgba(122, 75, 34, 0.08);
+}
+
+.countdownNum {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdownUnit {
+  font-family: var(--font-jp);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+  margin-top: 0.2rem;
+}
+
+.countdownSep {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--border-strong);
+  line-height: 1;
+  padding-bottom: 1rem;
+  align-self: center;
+}
+
+.countdownExpired {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+/* ─── RSVP action row (LINE + Calendar) ─── */
+.rsvpActionRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.rsvpSubButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-jp);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.18s, box-shadow 0.2s;
+}
+
+.rsvpSubButton:hover {
+  transform: translateY(-2px);
+}
+
+.rsvpSubButton--line {
+  background: #06c755;
+  color: #fff;
+  border-color: #06c755;
+  box-shadow: 0 4px 16px rgba(6, 199, 85, 0.3);
+}
+
+.rsvpSubButton--line:hover {
+  background: #05b04b;
+  border-color: #05b04b;
+  box-shadow: 0 6px 20px rgba(6, 199, 85, 0.38);
+}
+
+.rsvpSubButton--calendar {
+  background: rgba(255, 248, 232, 0.9);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 14px rgba(122, 75, 34, 0.1);
+}
+
+.rsvpSubButton--calendar:hover {
+  background: rgba(185, 135, 45, 0.08);
+  border-color: var(--accent);
+}
+
+.rsvpSubButtonIcon {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+}
+
+/* ─── Notion iframe styled card ─── */
+.notionFormWrap {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(122, 75, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: rgba(255, 253, 247, 0.98);
+}
+
+.notionFormHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.1rem;
+  background: linear-gradient(90deg, rgba(255, 242, 210, 0.98), rgba(255, 249, 232, 0.96));
+  border-bottom: 1px solid var(--border);
+}
+
+.notionFormHeaderDot {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.notionFormHeaderDot:nth-child(1) { background: #ff6058; }
+.notionFormHeaderDot:nth-child(2) { background: #ffbd2e; }
+.notionFormHeaderDot:nth-child(3) { background: #28c840; }
+
+.notionFormHeaderTitle {
+  margin: 0;
+  margin-left: 0.5rem;
+  font-family: var(--font-jp);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  flex: 1;
+  text-align: center;
+  padding-right: 2rem;
+}
+
+.notionFrame {
+  width: 100%;
+  min-height: 46rem;
+  border: none;
+  display: block;
+  background: #fff;
+}
+
+/* ─── FAQ section ─── */
+.faqSection {
+  max-width: 1280px;
+  margin: 1.8rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.faqInner {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  box-shadow: var(--shadow);
+  padding: 2.5rem 2.2rem 2.2rem;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.faqItem {
+  border: 1.5px solid var(--border);
+  border-radius: 0.9rem;
+  background: rgba(255, 253, 248, 0.92);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.faqItem--open {
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px rgba(185, 135, 45, 0.12);
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text-main);
+  font-family: var(--font-jp);
+  font-size: 1rem;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  transition: background 0.15s;
+}
+
+.faqQuestion:hover {
+  background: rgba(185, 135, 45, 0.05);
+}
+
+.faqQMark {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.faqQuestionText {
+  flex: 1;
+  font-weight: 700;
+}
+
+.faqChevron {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.faqAnswer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem 1.05rem;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 249, 236, 0.6);
+}
+
+.faqAMark {
+  flex-shrink: 0;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-top: 0.05rem;
+}
+
+.faqAnswerText {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.96rem;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+}
+
+/* ─── FAQ + countdown mobile ─── */
+@media (max-width: 840px) {
+  .faqSection {
+    margin: 1.2rem auto 0;
+    padding: 0 0.55rem;
+  }
+
+  .faqInner {
+    padding: 1.5rem 1rem 1.2rem;
+  }
+
+  .faqQuestion {
+    font-size: 0.9rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .faqAnswer {
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+
+  .faqAnswerText {
+    font-size: 0.88rem;
+  }
+
+  .countdownWrap {
+    padding: 1rem 1.2rem;
+  }
+
+  .countdownBlock {
+    min-width: 2.6rem;
+    padding: 0.35rem 0.4rem 0.28rem;
+  }
+
+  .countdownNum {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+  }
+
+  .countdownSep {
+    font-size: 1.3rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .rsvpActionRow {
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .rsvpSubButton {
+    width: 100%;
+    justify-content: center;
+    padding: 0.8rem 1.2rem;
+  }
+
+  .notionFormWrap {
+    border-radius: 0.9rem;
+  }
+
+  .notionFrame {
+    min-height: 36rem;
+  }
+}
