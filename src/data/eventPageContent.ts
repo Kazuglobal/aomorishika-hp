@@ -39,8 +39,8 @@ export const eventPageContent = {
   },
   links: {
     label: "出欠フォームはこちら",
-    embedUrl:
-      "https://keen-whale-2c2.notion.site/ebd//32b904b13bcf4ddcb8753262b2e7fadc",
+    // GASデプロイ後のウェブアプリURLを設定してください（gas/Code.gs 参照）
+    gasFormUrl: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",
     iframeTitle: "青森歯科医療専門学校歯科衛生士科同窓会 出欠フォーム",
   },
   gallery: {

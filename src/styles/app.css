@@ -111,23 +111,36 @@
   width: auto;
   border-right: none;
   border-bottom: 1px solid var(--border);
-  padding: 1.4rem 4.5rem;
+  padding: 1rem 4.5rem;
 }
 
+/* Horizontal lockup: subheading | separator | school name + english */
 .sectionHero .brandLockup {
-  justify-items: center;
-  gap: 0.4rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
 }
 
 .sectionHero .brandRow {
-  justify-content: center;
-  align-items: flex-end;
+  display: inline-flex;
+  align-items: baseline;
   gap: 0.6rem;
+  padding-left: 1.4rem;
+  margin-left: 1.4rem;
+  border-left: 1px solid var(--border-strong);
+}
+
+.sectionHero .heroBrandZone .brandJapanese {
+  font-size: clamp(1.1rem, 1.35vw, 1.5rem);
 }
 
 .sectionHero .brandEnglish {
   width: auto;
-  text-align: center;
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
 }
 
 /* badge is now in the center zone — centered */
@@ -1836,5 +1849,270 @@
 
   .notionFrame {
     min-height: 36rem;
+  }
+}
+
+/* ─── GAS 出欠フォーム ─── */
+.gasFormWrap {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(122, 75, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background: rgba(255, 253, 247, 0.98);
+}
+
+.gasFormHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  background: linear-gradient(90deg, rgba(255, 242, 210, 0.98), rgba(255, 249, 232, 0.96));
+  border-bottom: 1px solid var(--border);
+}
+
+.gasFormHeaderTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+}
+
+.gasForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 2rem 2.8rem 2.4rem;
+}
+
+.gasFormRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gasFormFieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gasFormLabel {
+  font-family: var(--font-jp);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-base);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.gasFormRequired {
+  font-size: 0.72rem;
+  color: #c0392b;
+  letter-spacing: 0;
+}
+
+.gasFormOptional {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-soft);
+  letter-spacing: 0;
+  margin-left: 0.3rem;
+}
+
+.gasFormInput,
+.gasFormTextarea {
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  color: var(--text-base);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.6rem;
+  padding: 0.65rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.gasFormInput:focus,
+.gasFormTextarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(180, 120, 60, 0.15);
+}
+
+.gasFormTextarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+/* ラジオボタン */
+.gasFormRadioGroup {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.gasFormRadioLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-jp);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-base);
+  padding: 0.55rem 1.2rem 0.55rem 0.8rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.7);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+
+.gasFormRadioLabel--selected {
+  border-color: var(--accent);
+  background: rgba(255, 242, 210, 0.9);
+}
+
+.gasFormRadio {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.gasFormRadioMark {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.gasFormRadioLabel--selected .gasFormRadioMark--attend {
+  border-color: #2ecc71;
+  background: #2ecc71;
+}
+
+.gasFormRadioLabel--selected .gasFormRadioMark--absent {
+  border-color: #e74c3c;
+  background: #e74c3c;
+}
+
+/* エラー */
+.gasFormError {
+  font-family: var(--font-jp);
+  font-size: 0.85rem;
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.25);
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  margin: 0;
+}
+
+/* 送信ボタン */
+.gasFormSubmit {
+  font-family: var(--font-jp);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-dark, #8b5e3c), var(--accent, #b47a3c));
+  border: none;
+  border-radius: 2rem;
+  padding: 0.85rem 2.5rem;
+  cursor: pointer;
+  align-self: center;
+  min-width: 14rem;
+  transition: opacity 0.15s, transform 0.1s;
+  box-shadow: 0 4px 16px rgba(122, 75, 34, 0.2);
+}
+
+.gasFormSubmit:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.gasFormSubmit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 送信完了 */
+.gasFormSuccess {
+  width: 100%;
+  max-width: 54rem;
+  margin-top: 0.5rem;
+  padding: 3rem 2rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 1.25rem;
+  background: rgba(255, 253, 247, 0.98);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gasFormSuccessIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(46, 204, 113, 0.3);
+}
+
+.gasFormSuccessTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-base);
+}
+
+.gasFormSuccessBody {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .gasForm {
+    padding: 1.4rem 1.2rem 1.8rem;
+    gap: 1.1rem;
+  }
+
+  .gasFormRadioGroup {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .gasFormSubmit {
+    min-width: 0;
+    width: 100%;
   }
 }

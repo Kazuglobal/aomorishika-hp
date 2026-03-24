@@ -1,16 +1,16 @@
 import { CountdownTimer } from "./CountdownTimer";
+import { GasRsvpForm } from "./GasRsvpForm";
 
 type RsvpPanelProps = {
   links: {
     label: string;
-    embedUrl: string;
+    gasFormUrl: string;
     iframeTitle: string;
   };
   rsvp: {
     heading: string;
     eyebrow: string;
     body: string;
-    buttonLabel: string;
     deadline: string;
     deadlineIso: string;
     shareText: string;
@@ -69,18 +69,6 @@ export function RsvpPanel({ links, rsvp, event }: RsvpPanelProps) {
             {rsvp.deadline}
           </p>
 
-          {/* Primary CTA */}
-          <a
-            className="rsvpButton"
-            href={links.embedUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={links.iframeTitle}
-          >
-            <span className="rsvpButtonIcon" aria-hidden="true">✉</span>
-            {rsvp.buttonLabel}
-          </a>
-
           {/* Action sub-buttons */}
           <div className="rsvpActionRow">
             <a
@@ -110,25 +98,11 @@ export function RsvpPanel({ links, rsvp, event }: RsvpPanelProps) {
           </div>
         </div>
 
-        {/* Notion form iframe — styled inline */}
-        <div className="notionFormWrap">
-          <div className="notionFormHeader">
-            <span className="notionFormHeaderDot" aria-hidden="true" />
-            <span className="notionFormHeaderDot" aria-hidden="true" />
-            <span className="notionFormHeaderDot" aria-hidden="true" />
-            <p className="notionFormHeaderTitle">{links.iframeTitle}</p>
-          </div>
-          <div className="notionFrameOuter">
-            <div className="notionFrameCover" aria-hidden="true" />
-            <iframe
-              className="notionFrame"
-              src={links.embedUrl}
-              title={links.iframeTitle}
-              loading="lazy"
-              allow="clipboard-write"
-            />
-          </div>
-        </div>
+        {/* GAS出欠フォーム */}
+        <GasRsvpForm
+          gasUrl={links.gasFormUrl}
+          title={links.iframeTitle}
+        />
 
       </div>
     </section>
