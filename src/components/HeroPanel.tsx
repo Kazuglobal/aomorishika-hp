@@ -36,7 +36,11 @@ export function HeroPanel({ assets, brand, event }: HeroPanelProps) {
           <span className="heroBadgeLabel">{event.eyebrow}</span>
           <span className="heroBadgeArc heroBadgeArcBottom" />
         </div>
-        <h2 className="heroTitle">{event.title}</h2>
+        <h2 className="heroTitle">
+          {event.title.split('\n').map((line, i, arr) => (
+            <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+          ))}
+        </h2>
         <div className="heroDateRow">
           <span className="heroDateYear">{event.dateYear}</span>
           <span className="heroDateValue">{event.date}</span>
