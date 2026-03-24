@@ -59,7 +59,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 0;
   border: 1px solid var(--border);
   background: var(--panel-bg);
@@ -190,7 +190,7 @@
 
 .heroTitle {
   margin: 0;
-  max-width: 7.2em;
+  max-width: none;
   font-family: var(--font-jp);
   font-size: clamp(2.2rem, 2.5vw, 3.45rem);
   line-height: 1.12;
@@ -749,6 +749,10 @@
 
 /* ─── Medium desktop ─── */
 @media (min-width: 841px) and (max-width: 1100px) {
+  .posterGrid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
   .posterShell {
     padding: 0.65rem 0.75rem 0;
   }
