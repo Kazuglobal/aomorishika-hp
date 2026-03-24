@@ -4,7 +4,7 @@ type AccessPanelProps = {
     venueLabel: string;
     address: string;
     phone: string;
-    parking: string;
+    note: string;
   };
 };
 
@@ -23,19 +23,19 @@ export function AccessPanel({ access }: AccessPanelProps) {
           <span className="socialPillIcon" aria-hidden="true">
             ↗
           </span>
-          <span>マップで開く</span>
+          <span>Googleマップで開く</span>
         </a>
         <iframe
           className="mapFrame"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           src={access.mapEmbedUrl}
-          title="会場の地図"
+          title="会場地図"
         />
       </div>
       <dl className="accessList">
         <div>
-          <dt>開催場所</dt>
+          <dt>会場</dt>
           <dd>{access.venueLabel}</dd>
         </div>
         <div>
@@ -43,14 +43,14 @@ export function AccessPanel({ access }: AccessPanelProps) {
           <dd>{access.address}</dd>
         </div>
         <div>
-          <dt>電話番号</dt>
+          <dt>電話</dt>
           <dd>{access.phone}</dd>
         </div>
         <div>
-          <dt>駐車場</dt>
+          <dt>備考</dt>
           <dd className="accessParkingNote">
-            <span className="accessParkingIcon" aria-hidden="true">🅿</span>
-            {access.parking}
+            <span className="accessParkingIcon" aria-hidden="true">※</span>
+            {access.note}
           </dd>
         </div>
       </dl>

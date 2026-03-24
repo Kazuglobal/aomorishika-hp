@@ -1,25 +1,28 @@
 :root {
-  --page-bg: #f7e8cf;
-  --page-bg-deep: #f2ddb8;
-  --panel-bg: rgba(255, 247, 232, 0.82);
-  --panel-bg-strong: rgba(255, 248, 236, 0.94);
-  --text-main: #7a4b22;
-  --text-soft: #9a6f48;
-  --accent: #b9872d;
-  --border: rgba(122, 75, 34, 0.26);
-  --border-strong: rgba(122, 75, 34, 0.42);
-  --shadow: 0 18px 44px rgba(122, 75, 34, 0.09);
-  --font-display: Georgia, "Times New Roman", serif;
+  --page-bg: #edf5e7;
+  --page-bg-deep: #dceacb;
+  --panel-bg: rgba(252, 255, 249, 0.84);
+  --panel-bg-strong: rgba(255, 255, 252, 0.96);
+  --text-main: #244836;
+  --text-soft: #5f7e6b;
+  --accent: #4e9a73;
+  --border: rgba(66, 114, 86, 0.20);
+  --border-strong: rgba(47, 89, 66, 0.36);
+  --shadow: 0 20px 54px rgba(59, 93, 71, 0.12);
+  --font-display: Baskerville, Georgia, "Times New Roman", serif;
   --font-jp: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
   --font-sans: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  --accent-gold: #d0b164;
+  --accent-rose: #dca08c;
 }
 
 body {
   min-height: 100vh;
   color: var(--text-main);
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.5), transparent 34%),
-    radial-gradient(circle at 82% 10%, rgba(255, 214, 149, 0.34), transparent 24%),
-    linear-gradient(180deg, #f8ecd8 0%, var(--page-bg) 48%, var(--page-bg-deep) 100%);
+    radial-gradient(circle at 12% 0%, rgba(255, 255, 255, 0.82), transparent 32%),
+    radial-gradient(circle at 82% 10%, rgba(208, 223, 145, 0.36), transparent 26%),
+    radial-gradient(circle at 86% 82%, rgba(220, 160, 140, 0.18), transparent 24%),
+    linear-gradient(180deg, #f8fcf5 0%, var(--page-bg) 48%, var(--page-bg-deep) 100%);
   font-family: var(--font-sans);
 }

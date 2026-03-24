@@ -10,10 +10,10 @@ describe("interactive links", () => {
     const expectedMapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventPageContent.access.address)}`;
 
     expect(
-      screen.getByRole("link", { name: /マップで開く/i }),
+      screen.getByRole("link", { name: /Googleマップで開く/i }),
     ).toHaveAttribute("href", expectedMapHref);
     expect(
-      screen.getByRole("link", { name: /学校公式サイト/i }),
+      screen.getByRole("link", { name: /会場アクセスを見る/i }),
     ).toHaveAttribute("href", eventPageContent.intro.socialUrl);
     expect(
       screen.getByText(eventPageContent.links.iframeTitle),

@@ -1,9 +1,35 @@
 .posterShell {
   min-height: 100vh;
-  padding: 0.85rem 1rem 0;
+  padding: 1rem 1rem 0;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+}
+
+.posterShell::before {
+  content: '';
+  position: absolute;
+  inset: -8rem -4rem auto;
+  height: 16rem;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(78, 154, 115, 0.16), transparent 28%),
+    radial-gradient(circle at 68% 22%, rgba(208, 177, 100, 0.16), transparent 22%),
+    radial-gradient(circle at 82% 48%, rgba(220, 160, 140, 0.12), transparent 18%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.posterShell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0 1px, transparent 1px 100%),
+    linear-gradient(rgba(255, 255, 255, 0.26) 0 1px, transparent 1px 100%);
+  background-size: 3.2rem 3.2rem;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
 }
 
 /* Decorative leaf layer */
@@ -28,7 +54,7 @@
   display: block;
   transform-origin: center;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 1px 1px rgba(122, 75, 34, 0.12));
+  filter: hue-rotate(75deg) saturate(0.72) brightness(1.06) drop-shadow(0 1px 2px rgba(36, 72, 54, 0.12));
 }
 
 .floatingLeafImage {
@@ -40,22 +66,29 @@
 
 /* ─── Top label ─── */
 .topBar {
+  width: fit-content;
   max-width: 1280px;
-  margin: 0 auto 0.5rem;
+  margin: 0 auto 0.9rem;
   position: relative;
   z-index: 3;
   color: var(--accent);
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.05rem;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+  padding: 0.85rem 1.4rem 0.8rem;
+  border: 1px solid rgba(78, 154, 115, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 252, 0.8);
+  box-shadow: 0 12px 32px rgba(48, 83, 63, 0.08);
 }
 
 /* ─── Main vertical stack ─── */
 .mainStack {
   display: flex;
   flex-direction: column;
+  gap: 0.9rem;
 }
 
 .sectionHero,
@@ -69,11 +102,13 @@
   border: 1px solid var(--border);
   background: var(--panel-bg);
   box-shadow: var(--shadow);
+  border-radius: 1.75rem;
+  overflow: hidden;
 }
 
 .sectionSeason,
 .sectionAccess {
-  border-top: none;
+  border-top: 1px solid var(--border);
 }
 
 /* ─── Hero section: grid layout on desktop ─── */
@@ -97,7 +132,7 @@
   gap: 1.2rem;
   padding: 2.5rem 2.2rem 2.5rem 2.8rem;
   border-right: 1px solid var(--border);
-  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
+  background: linear-gradient(160deg, rgba(239, 248, 239, 0.88), rgba(255, 251, 243, 0.82), rgba(244, 236, 212, 0.65));
 }
 
 /* Desktop: brand strip above event info */
@@ -111,7 +146,7 @@
   width: auto;
   border-right: none;
   border-bottom: 1px solid var(--border);
-  padding: 1.8rem 4.5rem;
+  padding: 1.8rem 4.5rem 1.65rem;
 }
 
 /* Vertical lockup: subheading / school name + english */
@@ -176,7 +211,7 @@
   transform: translateX(-50%);
   width: 3rem;
   height: 1px;
-  background: var(--border-strong);
+  background: rgba(208, 177, 100, 0.7);
 }
 
 .sectionHero .heroDateRow {
@@ -193,11 +228,12 @@
   transform: translateX(-50%);
   width: 3rem;
   height: 1px;
-  background: var(--border-strong);
+  background: rgba(208, 177, 100, 0.7);
 }
 
 .sectionHero .heroDateValue {
   font-size: clamp(4.5rem, 5.5vw, 7rem);
+  color: var(--accent);
 }
 
 /* Venue: shown prominently, after the date */
@@ -206,7 +242,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--text-main);
+  color: var(--accent);
   padding-bottom: 0.6rem;
 }
 
@@ -230,7 +266,7 @@
   justify-content: center;
   padding: 2rem 1.5rem;
   border-left: 1px solid var(--border);
-  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
+  background: linear-gradient(160deg, rgba(239, 248, 239, 0.88), rgba(255, 251, 243, 0.82), rgba(244, 236, 212, 0.65));
 }
 
 /* ─── Season section: centered, elegant ─── */
@@ -277,8 +313,8 @@
 .accessPanel,
 .qrPanel {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  background: linear-gradient(180deg, rgba(255, 255, 251, 0.96), rgba(248, 252, 245, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .heroPanel {
@@ -303,6 +339,7 @@
   font-size: 0.95rem;
   letter-spacing: 0.08em;
   font-weight: 700;
+  color: var(--accent);
 }
 
 .brandRow {
@@ -339,6 +376,11 @@
   justify-content: center;
   gap: 0.6rem;
   color: var(--text-soft);
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(78, 154, 115, 0.16);
+  box-shadow: 0 8px 20px rgba(36, 72, 54, 0.06);
 }
 
 .heroBadgeArc {
@@ -407,6 +449,7 @@
   place-items: center;
   border-radius: 999px;
   border: 1px solid currentColor;
+  background: rgba(78, 154, 115, 0.08);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -463,18 +506,20 @@
   padding: 0.65rem 1rem;
   border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: rgba(255, 247, 232, 0.78);
+  background: rgba(255, 255, 252, 0.86);
   font-family: var(--font-display);
   font-size: 1rem;
   letter-spacing: 0.04em;
   color: inherit;
   text-decoration: none;
-  transition: background 0.2s, border-color 0.2s;
+  box-shadow: 0 8px 18px rgba(36, 72, 54, 0.06);
+  transition: background 0.2s, border-color 0.2s, transform 0.18s;
 }
 
 .socialPill:hover {
-  background: rgba(185, 135, 45, 0.1);
+  background: rgba(78, 154, 115, 0.08);
   border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
 .socialPillIcon {
@@ -536,10 +581,10 @@
   display: grid;
   padding: 0.6rem;
   gap: 0.55rem;
-  border: 2px solid rgba(122, 75, 34, 0.62);
+  border: 1.5px solid rgba(78, 154, 115, 0.3);
   border-radius: 1rem;
-  background: rgba(255, 249, 240, 0.86);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(36, 72, 54, 0.06);
 }
 
 .mapFrame {
@@ -673,9 +718,12 @@
 
 .gallerySectionInner {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  background:
+    radial-gradient(circle at top right, rgba(208, 177, 100, 0.12), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 251, 0.96), rgba(248, 252, 245, 0.9));
   box-shadow: var(--shadow);
   padding: 2.5rem 2.2rem 2.2rem;
+  border-radius: 1.75rem;
 }
 
 .galleryGrid {
@@ -692,12 +740,12 @@
 
 .galleryPhotoFrame {
   aspect-ratio: 4 / 3;
-  border: 2px solid rgba(122, 75, 34, 0.38);
+  border: 1.5px solid rgba(78, 154, 115, 0.28);
   border-radius: 0.6rem;
   overflow: hidden;
   background: rgba(255, 249, 240, 0.86);
   padding: 0.55rem;
-  box-shadow: 0 4px 14px rgba(122, 75, 34, 0.1);
+  box-shadow: 0 6px 18px rgba(36, 72, 54, 0.08);
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -716,12 +764,12 @@
   position: relative;
 }
 
-.galleryCell--1 .galleryPhotoInner { background: linear-gradient(135deg, #f5e0b8, #d4a060); }
-.galleryCell--2 .galleryPhotoInner { background: linear-gradient(135deg, #e8d4a0, #c08840); }
-.galleryCell--3 .galleryPhotoInner { background: linear-gradient(135deg, #f2e8cc, #d8a848); }
-.galleryCell--4 .galleryPhotoInner { background: linear-gradient(135deg, #ead8a8, #c89050); }
-.galleryCell--5 .galleryPhotoInner { background: linear-gradient(135deg, #f0ddb4, #cc9848); }
-.galleryCell--6 .galleryPhotoInner { background: linear-gradient(135deg, #ecd4a4, #d0a050); }
+.galleryCell--1 .galleryPhotoInner { background: linear-gradient(135deg, #edf6e9, #a8cfa9); }
+.galleryCell--2 .galleryPhotoInner { background: linear-gradient(135deg, #f9f7eb, #d6be77); }
+.galleryCell--3 .galleryPhotoInner { background: linear-gradient(135deg, #eef7f3, #7dc3aa); }
+.galleryCell--4 .galleryPhotoInner { background: linear-gradient(135deg, #fff4ec, #dfae93); }
+.galleryCell--5 .galleryPhotoInner { background: linear-gradient(135deg, #f1f7ea, #b1cf7d); }
+.galleryCell--6 .galleryPhotoInner { background: linear-gradient(135deg, #f7f5e9, #d2b264); }
 
 .galleryPhotoOverlay {
   position: absolute;
@@ -735,7 +783,7 @@
 .galleryPhotoMark {
   font-size: 2.2rem;
   opacity: 0.4;
-  color: rgba(122, 75, 34, 0.6);
+  color: rgba(46, 88, 64, 0.44);
   user-select: none;
 }
 
@@ -772,12 +820,15 @@
 
 .rsvpInner {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  background:
+    radial-gradient(circle at top left, rgba(78, 154, 115, 0.12), transparent 20%),
+    linear-gradient(180deg, rgba(255, 255, 251, 0.96), rgba(248, 252, 245, 0.9));
   box-shadow: var(--shadow);
   padding: 2.5rem 2.2rem 2.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  border-radius: 1.75rem;
 }
 
 .rsvpContent {
@@ -872,7 +923,7 @@
   margin: 2rem auto 0;
   padding: 1.8rem 1rem 2rem;
   text-align: center;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid rgba(78, 154, 115, 0.18);
   position: relative;
   z-index: 1;
 }
@@ -909,7 +960,7 @@
 .fallingLeafImg {
   display: block;
   mix-blend-mode: multiply;
-  filter: drop-shadow(0 2px 5px rgba(122, 75, 34, 0.25));
+  filter: hue-rotate(78deg) saturate(0.7) brightness(1.08) drop-shadow(0 2px 5px rgba(36, 72, 54, 0.2));
 }
 
 @keyframes leafDrop {
@@ -1682,9 +1733,12 @@
 
 .faqInner {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(255, 242, 219, 0.80));
+  background:
+    radial-gradient(circle at top right, rgba(220, 160, 140, 0.08), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 251, 0.96), rgba(248, 252, 245, 0.9));
   box-shadow: var(--shadow);
   padding: 2.5rem 2.2rem 2.2rem;
+  border-radius: 1.75rem;
 }
 
 .faqList {
@@ -1705,7 +1759,7 @@
 
 .faqItem--open {
   border-color: var(--accent);
-  box-shadow: 0 4px 18px rgba(185, 135, 45, 0.12);
+  box-shadow: 0 8px 22px rgba(78, 154, 115, 0.12);
 }
 
 .faqQuestion {
@@ -1727,7 +1781,7 @@
 }
 
 .faqQuestion:hover {
-  background: rgba(185, 135, 45, 0.05);
+  background: rgba(78, 154, 115, 0.05);
 }
 
 .faqQMark {
@@ -1857,67 +1911,132 @@
 /* ─── GAS 出欠フォーム ─── */
 .gasFormWrap {
   width: 100%;
-  max-width: 54rem;
+  max-width: 46rem;
   margin-top: 0.5rem;
-  border: 2px solid var(--border-strong);
-  border-radius: 1.25rem;
-  overflow: hidden;
-  box-shadow: 0 8px 32px rgba(122, 75, 34, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  background: rgba(255, 253, 247, 0.98);
+  background: transparent;
 }
 
 .gasFormHeader {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.4rem;
-  background: linear-gradient(90deg, rgba(255, 242, 210, 0.98), rgba(255, 249, 232, 0.96));
-  border-bottom: 1px solid var(--border);
+  display: none;
 }
 
 .gasFormHeaderTitle {
   margin: 0;
-  font-family: var(--font-jp);
-  font-size: 0.85rem;
-  letter-spacing: 0.1em;
-  color: var(--text-soft);
 }
 
 .gasForm {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
-  padding: 2rem 2.8rem 2.4rem;
-}
-
-.gasFormRow {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.gasFormFieldset {
-  border: none;
-  margin: 0;
+  gap: 1.6rem;
   padding: 0;
+}
+
+.gasFormSection {
+  position: relative;
+  border: 1px solid #dde5ee;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(45, 74, 112, 0.08);
+  overflow: hidden;
+}
+
+.gasFormSectionBar {
+  height: 0.45rem;
+  background: #45b58b;
+}
+
+.gasFormSection--blue .gasFormSectionBar {
+  background: #3569f6;
+}
+
+.gasFormSection--violet .gasFormSectionBar {
+  background: #8d38ef;
+}
+
+.gasFormSection--orange .gasFormSectionBar {
+  background: #ed8c1b;
+}
+
+.gasFormSectionInner {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 1.25rem;
+  padding: 1.75rem 1.7rem 1.9rem;
+}
+
+.gasFormSectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.gasFormSectionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: #19b389;
+  flex-shrink: 0;
+}
+
+.gasFormSectionIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gasFormSectionTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #1f2b3b;
+}
+
+.gasFormSectionLine {
+  display: block;
+  width: 9rem;
+  height: 0.18rem;
+  border-radius: 999px;
+  background: #24c19f;
+  margin-top: 0.45rem;
+}
+
+.gasFormField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gasFormField--compact {
+  gap: 0.8rem;
+}
+
+.gasFormField--narrow {
+  max-width: 12rem;
+}
+
+.gasFormCompositeCard {
+  border: 1px solid #e6ebf2;
+  border-radius: 1rem;
+  background: #f8fafc;
+  padding: 1rem;
 }
 
 .gasFormLabel {
   font-family: var(--font-jp);
-  font-size: 0.88rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-base);
+  letter-spacing: 0.01em;
+  color: #293648;
   display: flex;
   align-items: center;
   gap: 0.4rem;
 }
 
 .gasFormRequired {
-  font-size: 0.72rem;
+  font-size: 0.95rem;
   color: #c0392b;
   letter-spacing: 0;
 }
@@ -1927,135 +2046,304 @@
   font-weight: 400;
   color: var(--text-soft);
   letter-spacing: 0;
-  margin-left: 0.3rem;
 }
 
 .gasFormInput,
-.gasFormSelect,
 .gasFormTextarea {
   font-family: var(--font-jp);
-  font-size: 0.95rem;
-  color: var(--text-base);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid var(--border-strong);
-  border-radius: 0.6rem;
-  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  color: #243142;
+  background: #fff;
+  border: 1.5px solid #d9e1ec;
+  border-radius: 0.85rem;
+  padding: 0.95rem 1rem;
   width: 100%;
   box-sizing: border-box;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
   outline: none;
 }
 
 .gasFormInput:focus,
-.gasFormSelect:focus,
 .gasFormTextarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(180, 120, 60, 0.15);
+  border-color: #2bc6a2;
+  box-shadow: 0 0 0 3px rgba(43, 198, 162, 0.15);
 }
 
-/* セレクト専用 */
-.gasFormSelect {
-  appearance: none;
-  cursor: pointer;
-  padding-right: 2.4rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b6840' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1rem;
+.gasFormInput--year,
+.gasFormInput--round {
+  width: 4.8rem;
+  min-width: 4.8rem;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
 }
 
 .gasFormTextarea {
   resize: vertical;
-  min-height: 6rem;
+  min-height: 7rem;
 }
 
-/* ラジオボタン */
-.gasFormRadioGroup {
+.gasFormGraduateBox,
+.gasFormGuestGraduate {
   display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gasFormGraduateLine,
+.gasFormGuestGraduate {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.gasFormGraduateLine--courses {
+  padding-left: 0.15rem;
+}
+
+.gasFormInlineText {
+  font-family: var(--font-jp);
+  font-size: 0.98rem;
+  color: #2f3c4d;
+}
+
+.gasFormMiniChoices {
+  display: flex;
+  align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
 }
 
-.gasFormRadioLabel {
-  display: flex;
+.gasFormMiniChoices--courses {
+  gap: 1.15rem;
+}
+
+.gasFormMiniChoice {
+  display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  cursor: pointer;
+  gap: 0.38rem;
   font-family: var(--font-jp);
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--text-base);
-  padding: 0.55rem 1.2rem 0.55rem 0.8rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 2rem;
-  background: rgba(255, 255, 255, 0.7);
-  transition: border-color 0.15s, background 0.15s;
-  user-select: none;
+  font-size: 1rem;
+  color: #293648;
+  cursor: pointer;
 }
 
-.gasFormRadioLabel--selected {
-  border-color: var(--accent);
-  background: rgba(255, 242, 210, 0.9);
-}
-
-.gasFormRadio {
+.gasFormMiniChoiceInput,
+.gasFormAttendanceInput,
+.gasFormNoticeCheckInput,
+.gasFormConsentInput {
   position: absolute;
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.gasFormRadioMark {
-  width: 1rem;
-  height: 1rem;
+.gasFormMiniChoiceMark,
+.gasFormAttendanceMark,
+.gasFormNoticeCheckBox,
+.gasFormConsentBox {
+  width: 1.2rem;
+  height: 1.2rem;
   border-radius: 50%;
-  border: 2px solid var(--border-strong);
+  border: 2px solid #7b8797;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  background: #fff;
 }
 
-.gasFormRadioLabel--selected .gasFormRadioMark--attend {
-  border-color: #2ecc71;
-  background: #2ecc71;
+.gasFormMiniChoiceInput:checked + .gasFormMiniChoiceMark {
+  border-color: #344a67;
+  box-shadow: inset 0 0 0 0.25rem #fff, inset 0 0 0 0.68rem #344a67;
 }
 
-.gasFormRadioLabel--selected .gasFormRadioMark--absent {
-  border-color: #e74c3c;
-  background: #e74c3c;
+.gasFormAttendanceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-/* エラー */
+.gasFormAttendanceChoice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 4.25rem;
+  border-radius: 0.95rem;
+  font-family: var(--font-jp);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.gasFormAttendanceChoice--attend {
+  background: #eefbf4;
+  border-color: #c7efd6;
+  color: #226b46;
+}
+
+.gasFormAttendanceChoice--absent {
+  background: #fff3f4;
+  border-color: #f0d7da;
+  color: #8d3741;
+}
+
+.gasFormAttendanceChoice:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(61, 84, 125, 0.08);
+}
+
+.gasFormAttendanceChoice--selected {
+  border-width: 2px;
+}
+
+.gasFormAttendanceChoice--selected .gasFormAttendanceMark {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 0.25rem #fff, inset 0 0 0 0.68rem currentColor;
+}
+
+.gasFormNoticeCheck {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.95rem;
+  background: #fff9e8;
+  border: 1.5px solid #f4ddb1;
+  font-family: var(--font-jp);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #9b5a16;
+  cursor: pointer;
+}
+
+.gasFormNoticeCheckBox,
+.gasFormConsentBox {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 0.35rem;
+}
+
+.gasFormNoticeCheckInput:checked + .gasFormNoticeCheckBox,
+.gasFormConsentInput:checked + .gasFormConsentBox {
+  border-color: #2f66ef;
+  background: linear-gradient(135deg, #2f66ef, #4d84ff);
+  box-shadow: inset 0 0 0 0.25rem #fff;
+}
+
+.gasFormGuestNotice {
+  padding: 1rem 1.1rem;
+  border-radius: 0.95rem;
+  background: #fff8df;
+  border: 1.5px solid #f0e2a5;
+  font-family: var(--font-jp);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #5a4b28;
+}
+
+.gasFormGuestCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #f9fafc;
+  border: 1px solid #e7ebf2;
+}
+
+.gasFormGuestTitle {
+  margin: 0;
+  font-family: var(--font-jp);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #27405e;
+}
+
+.gasFormPrivacyText {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #dde5ee;
+  background: #fbfcfe;
+  font-family: var(--font-jp);
+  color: #334357;
+  line-height: 1.8;
+}
+
+.gasFormPrivacyText p {
+  margin: 0 0 0.9rem;
+}
+
+.gasFormPrivacyText p:last-child {
+  margin-bottom: 0;
+}
+
+.gasFormPrivacyText ul {
+  margin: 0 0 0.9rem;
+  padding-left: 1.35rem;
+}
+
+.gasFormPrivacyText li + li {
+  margin-top: 0.45rem;
+}
+
+.gasFormConsentCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 1rem;
+  background: #edf3ff;
+  border: 1.5px solid #cddcfd;
+  font-family: var(--font-jp);
+  color: #2f4d85;
+  cursor: pointer;
+}
+
+.gasFormConsentCard span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.gasFormConsentCard small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
 .gasFormError {
   font-family: var(--font-jp);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #c0392b;
   background: rgba(192, 57, 43, 0.08);
   border: 1px solid rgba(192, 57, 43, 0.25);
-  border-radius: 0.5rem;
-  padding: 0.65rem 1rem;
+  border-radius: 0.85rem;
+  padding: 0.85rem 1rem;
   margin: 0;
 }
 
-/* 送信ボタン */
 .gasFormSubmit {
   font-family: var(--font-jp);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent-dark, #8b5e3c), var(--accent, #b47a3c));
+  background: linear-gradient(135deg, #275de6, #4a8cff);
   border: none;
-  border-radius: 2rem;
-  padding: 0.85rem 2.5rem;
+  border-radius: 999px;
+  padding: 1rem 2.5rem;
   cursor: pointer;
   align-self: center;
-  min-width: 14rem;
+  min-width: 18rem;
   transition: opacity 0.15s, transform 0.1s;
-  box-shadow: 0 4px 16px rgba(122, 75, 34, 0.2);
+  box-shadow: 0 10px 24px rgba(39, 93, 230, 0.28);
 }
 
 .gasFormSubmit:hover:not(:disabled) {
@@ -2071,17 +2359,18 @@
 /* 送信完了 */
 .gasFormSuccess {
   width: 100%;
-  max-width: 54rem;
+  max-width: 46rem;
   margin-top: 0.5rem;
   padding: 3rem 2rem;
-  border: 2px solid var(--border-strong);
+  border: 1px solid #dde5ee;
   border-radius: 1.25rem;
-  background: rgba(255, 253, 247, 0.98);
+  background: rgba(255, 255, 255, 0.98);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
+  box-shadow: 0 10px 28px rgba(45, 74, 112, 0.08);
 }
 
 .gasFormSuccessIcon {
@@ -2117,17 +2406,37 @@
 
 @media (max-width: 600px) {
   .gasForm {
-    padding: 1.4rem 1.2rem 1.8rem;
-    gap: 1.1rem;
+    gap: 1.2rem;
   }
 
-  .gasFormRadioGroup {
-    flex-direction: column;
-    gap: 0.6rem;
+  .gasFormSectionInner {
+    padding: 1.2rem 1rem 1.3rem;
+    gap: 1rem;
+  }
+
+  .gasFormSectionTitle {
+    font-size: 1.4rem;
+  }
+
+  .gasFormSectionLine {
+    width: 6rem;
+  }
+
+  .gasFormAttendanceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .gasFormField--narrow {
+    max-width: none;
+  }
+
+  .gasFormGraduateLine,
+  .gasFormGuestGraduate {
+    align-items: flex-start;
   }
 
   .gasFormSubmit {
-    min-width: 0;
     width: 100%;
+    min-width: 0;
   }
 }
