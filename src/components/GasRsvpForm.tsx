@@ -1,65 +1,36 @@
 import { useState } from "react";
 
-const GRADUATION_YEARS = [
-  "第1回（昭和50年3月卒業）",
-  "第2回（昭和51年3月卒業）",
-  "第3回（昭和52年3月卒業）",
-  "第4回（昭和53年3月卒業）",
-  "第5回（昭和54年3月卒業）",
-  "第6回（昭和55年3月卒業）",
-  "第7回（昭和56年3月卒業）",
-  "第8回（昭和57年3月卒業）",
-  "第9回（昭和58年3月卒業）",
-  "第10回（昭和59年3月卒業）",
-  "第11回（昭和60年3月卒業）",
-  "第12回（昭和61年3月卒業）",
-  "第13回（昭和62年3月卒業）",
-  "第14回（昭和63年3月卒業）",
-  "第15回（平成元年3月卒業）",
-  "第16回（平成2年3月卒業）",
-  "第17回（平成3年3月卒業）",
-  "第18回（平成4年3月卒業）",
-  "第19回（平成5年3月卒業）",
-  "第20回（平成6年3月卒業）",
-  "第21回（平成7年3月卒業）",
-  "第22回（平成8年3月卒業）",
-  "第23回（平成9年3月卒業）",
-  "第24回（平成10年3月卒業）",
-  "第25回（平成11年3月卒業）",
-  "第26回（平成12年3月卒業）",
-  "第27回（平成13年3月卒業）",
-  "第28回（平成14年3月卒業）",
-  "第29回（平成15年3月卒業）",
-  "第30回（平成16年3月卒業）",
-  "第31回（平成17年3月卒業）",
-  "第32回（平成18年3月卒業）",
-  "第33回（平成19年3月卒業）",
-  "第34回（平成20年3月卒業）",
-  "第35回（平成21年3月卒業）",
-  "第36回（平成22年3月卒業）",
-  "第37回（平成23年3月卒業）",
-  "第38回（平成25年3月卒業）",
-  "第39回（平成26年3月卒業）",
-  "第40回（平成27年3月卒業）",
-  "第41回（平成28年3月卒業）",
-  "第42回（平成29年3月卒業）",
-  "第43回（平成30年3月卒業）",
-  "第44回（平成31年3月卒業）",
-  "第45回（令和2年3月卒業）",
-  "第46回（令和3年3月卒業）",
-  "第47回（令和4年3月卒業）",
-  "第48回（令和5年3月卒業）",
-  "第49回（令和6年3月卒業）",
-  "第50回（令和7年3月卒業）",
-  "第51回（令和8年3月卒業）",
+const ERA_OPTIONS = ["昭", "平", "令"] as const;
+const COURSE_OPTIONS = ["普", "商", "流", "会", "情"] as const;
+const ATTENDANCE_OPTIONS = ["します", "できません"] as const;
+const GUEST_FIELDS = [
+  { number: 1, nameKey: "guest1Name", eraKey: "guest1Era", yearKey: "guest1Year" },
+  { number: 2, nameKey: "guest2Name", eraKey: "guest2Era", yearKey: "guest2Year" },
 ] as const;
+
+type EraOption = (typeof ERA_OPTIONS)[number];
+type CourseOption = (typeof COURSE_OPTIONS)[number];
+type AttendanceOption = (typeof ATTENDANCE_OPTIONS)[number];
 
 type FormState = {
   name: string;
+  graduationEra: EraOption | "";
   graduationYear: string;
-  attendance: "出席" | "欠席" | "";
-  email: string;
-  message: string;
+  graduationRound: string;
+  graduationCourse: CourseOption | "";
+  attendance: AttendanceOption | "";
+  postalCode: string;
+  address: string;
+  addressChanged: boolean;
+  comment: string;
+  guest1Name: string;
+  guest1Era: EraOption | "";
+  guest1Year: string;
+  guest2Name: string;
+  guest2Era: EraOption | "";
+  guest2Year: string;
+  privacyConsent: boolean;
+  website: string;
 };
 
 type SubmitStatus = "idle" | "sending" | "success" | "error";
@@ -69,44 +40,150 @@ type Props = {
   title: string;
 };
 
+type SectionIconKind = "profile" | "home" | "comment" | "guest" | "shield";
+
+function SectionIcon({ kind }: { kind: SectionIconKind }) {
+  const paths: Record<SectionIconKind, React.ReactNode> = {
+    profile: (
+      <>
+        <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" />
+        <path d="M4 20a8 8 0 0 1 16 0" />
+      </>
+    ),
+    home: (
+      <>
+        <path d="m4 11 8-6 8 6" />
+        <path d="M6 10.5V20h12v-9.5" />
+      </>
+    ),
+    comment: (
+      <>
+        <path d="M5 6h14v10H9l-4 4V6Z" />
+      </>
+    ),
+    guest: (
+      <>
+        <path d="M8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Z" />
+        <path d="M16 13a3 3 0 1 0-3-3 3 3 0 0 0 3 3Z" />
+        <path d="M2.5 20a6 6 0 0 1 11 0" />
+        <path d="M13.5 20a6 6 0 0 1 8 0" />
+      </>
+    ),
+    shield: (
+      <>
+        <path d="M12 3 5 6v6c0 4.5 2.6 7.4 7 9 4.4-1.6 7-4.5 7-9V6l-7-3Z" />
+      </>
+    ),
+  };
+
+  return (
+    <span className="gasFormSectionIcon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        {paths[kind]}
+      </svg>
+    </span>
+  );
+}
+
+type EraSelectorProps = {
+  name: string;
+  selected: EraOption | "";
+  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+};
+
+function EraSelector({ name, selected, onChange }: EraSelectorProps) {
+  return (
+    <div className="gasFormMiniChoices">
+      {ERA_OPTIONS.map((option) => (
+        <label key={`${name}-${option}`} className="gasFormMiniChoice">
+          <input
+            checked={selected === option}
+            className="gasFormMiniChoiceInput"
+            name={name}
+            onChange={onChange}
+            type="radio"
+            value={option}
+          />
+          <span className="gasFormMiniChoiceMark" aria-hidden="true" />
+          <span>{option}</span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export function GasRsvpForm({ gasUrl, title }: Props) {
+  const [formOpenedAt] = useState(() => Date.now());
   const [form, setForm] = useState<FormState>({
     name: "",
+    graduationEra: "",
     graduationYear: "",
+    graduationRound: "",
+    graduationCourse: "",
     attendance: "",
-    email: "",
-    message: "",
+    postalCode: "",
+    address: "",
+    addressChanged: false,
+    comment: "",
+    guest1Name: "",
+    guest1Era: "",
+    guest1Year: "",
+    guest2Name: "",
+    guest2Era: "",
+    guest2Year: "",
+    privacyConsent: false,
+    website: "",
   });
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, type, value } = e.target;
+    const nextValue = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+    setForm((prev) => ({ ...prev, [name]: nextValue }));
+  };
+
+  const validateForm = () => {
+    if (!form.name.trim()) return "ご芳名を入力してください。";
+    if (!form.attendance) return "総会への出欠を選択してください。";
+    if (!form.postalCode.trim()) return "郵便番号を入力してください。";
+    if (!form.address.trim()) return "住所を入力してください。";
+    if (!form.privacyConsent) return "個人情報の取り扱いへの同意が必要です。";
+    return "";
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("sending");
     setErrorMsg("");
+
+    const validationError = validateForm();
+    if (validationError) {
+      setStatus("error");
+      setErrorMsg(validationError);
+      return;
+    }
+
+    setStatus("sending");
 
     try {
       const res = await fetch(gasUrl, {
         method: "POST",
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          submittedAt: formOpenedAt,
+        }),
       });
       const json = await res.json();
       if (json.success) {
         setStatus("success");
       } else {
-        throw new Error(json.message || "エラーが発生しました");
+        throw new Error(json.message || "送信に失敗しました");
       }
     } catch (err) {
       setStatus("error");
-      setErrorMsg(
-        err instanceof Error ? err.message : "送信に失敗しました"
-      );
+      setErrorMsg(err instanceof Error ? err.message : "送信に失敗しました");
     }
   };
 
@@ -114,10 +191,11 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
     return (
       <div className="gasFormSuccess">
         <span className="gasFormSuccessIcon" aria-hidden="true">✓</span>
-        <p className="gasFormSuccessTitle">ご回答ありがとうございます</p>
+        <p className="gasFormSuccessTitle">送信が完了しました</p>
         <p className="gasFormSuccessBody">
-          出欠のご連絡を受け付けました。<br />
-          当日のご参加をお待ちしております。
+          ご回答ありがとうございました。
+          <br />
+          幹事よりのご案内をお待ちください。
         </p>
       </div>
     );
@@ -130,125 +208,346 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
       </div>
 
       <form className="gasForm" onSubmit={handleSubmit} noValidate>
-        {/* お名前 */}
-        <div className="gasFormRow">
-          <label className="gasFormLabel" htmlFor="gas-name">
-            お名前
-            <span className="gasFormRequired" aria-label="必須">*</span>
-          </label>
-          <input
-            className="gasFormInput"
-            id="gas-name"
-            name="name"
-            type="text"
-            required
-            value={form.name}
-            onChange={handleChange}
-            placeholder="例：山田 花子"
-          />
-        </div>
-
-        {/* 卒業期（選択式） */}
-        <div className="gasFormRow">
-          <label className="gasFormLabel" htmlFor="gas-graduationYear">
-            卒業期
-            <span className="gasFormRequired" aria-label="必須">*</span>
-          </label>
-          <select
-            className="gasFormSelect"
-            id="gas-graduationYear"
-            name="graduationYear"
-            required
-            value={form.graduationYear}
-            onChange={handleChange}
-          >
-            <option value="">選択してください</option>
-            {GRADUATION_YEARS.map((year) => (
-              <option key={year} value={year}>{year}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* ご出欠 */}
-        <div className="gasFormRow">
-          <fieldset className="gasFormFieldset">
-            <legend className="gasFormLabel">
-              ご出欠
-              <span className="gasFormRequired" aria-label="必須">*</span>
-            </legend>
-            <div className="gasFormRadioGroup">
-              {(["出席", "欠席"] as const).map((val) => (
-                <label
-                  key={val}
-                  className={`gasFormRadioLabel${form.attendance === val ? " gasFormRadioLabel--selected" : ""}`}
-                >
-                  <input
-                    className="gasFormRadio"
-                    type="radio"
-                    name="attendance"
-                    value={val}
-                    checked={form.attendance === val}
-                    onChange={handleChange}
-                    required
-                  />
-                  <span
-                    className={`gasFormRadioMark gasFormRadioMark--${val === "出席" ? "attend" : "absent"}`}
-                    aria-hidden="true"
-                  />
-                  {val}
-                </label>
-              ))}
+        <input
+          autoComplete="off"
+          aria-hidden="true"
+          className="gasFormHoney"
+          name="website"
+          onChange={handleChange}
+          tabIndex={-1}
+          type="text"
+          value={form.website}
+        />
+        <input
+          name="submittedAt"
+          type="hidden"
+          value={String(formOpenedAt)}
+        />
+        <section className="gasFormSection gasFormSection--green">
+          <div className="gasFormSectionBar" aria-hidden="true" />
+          <div className="gasFormSectionInner">
+            <div className="gasFormSectionHeading">
+              <SectionIcon kind="profile" />
+              <div>
+                <h3 className="gasFormSectionTitle">基本情報</h3>
+                <span className="gasFormSectionLine" aria-hidden="true" />
+              </div>
             </div>
-          </fieldset>
-        </div>
 
-        {/* メールアドレス */}
-        <div className="gasFormRow">
-          <label className="gasFormLabel" htmlFor="gas-email">
-            メールアドレス
-            <span className="gasFormRequired" aria-label="必須">*</span>
-          </label>
-          <input
-            className="gasFormInput"
-            id="gas-email"
-            name="email"
-            type="email"
-            required
-            value={form.email}
-            onChange={handleChange}
-            placeholder="example@email.com"
-          />
-        </div>
+            <div className="gasFormField">
+              <label className="gasFormLabel" htmlFor="gas-name">
+                ご芳名
+                <span className="gasFormRequired" aria-label="必須">*</span>
+              </label>
+              <input
+                className="gasFormInput"
+                id="gas-name"
+                autoComplete="name"
+                maxLength={80}
+                name="name"
+                onChange={handleChange}
+                placeholder="ご芳名"
+                type="text"
+                value={form.name}
+              />
+            </div>
 
-        {/* メッセージ */}
-        <div className="gasFormRow">
-          <label className="gasFormLabel" htmlFor="gas-message">
-            メッセージ・近況報告
-            <span className="gasFormOptional">（任意）</span>
-          </label>
-          <textarea
-            className="gasFormTextarea"
-            id="gas-message"
-            name="message"
-            value={form.message}
-            onChange={handleChange}
-            rows={4}
-            placeholder="幹事へのメッセージや近況などお気軽にどうぞ"
-          />
-        </div>
+            <div className="gasFormCompositeCard">
+              <div className="gasFormField gasFormField--compact">
+                <label className="gasFormLabel" htmlFor="gas-graduation-year">
+                  卒業年月・学科
+                </label>
+                <div className="gasFormGraduateBox">
+                  <div className="gasFormGraduateLine">
+                    <span className="gasFormInlineText">（</span>
+                    <EraSelector
+                      name="graduationEra"
+                      onChange={handleChange}
+                      selected={form.graduationEra}
+                    />
+                    <input
+                      className="gasFormInput gasFormInput--year"
+                      id="gas-graduation-year"
+                      inputMode="numeric"
+                      maxLength={4}
+                      name="graduationYear"
+                      onChange={handleChange}
+                      placeholder=""
+                      type="text"
+                      value={form.graduationYear}
+                    />
+                    <span className="gasFormInlineText">年3月卒 / 高校 第</span>
+                    <input
+                      className="gasFormInput gasFormInput--round"
+                      inputMode="numeric"
+                      maxLength={3}
+                      name="graduationRound"
+                      onChange={handleChange}
+                      placeholder=""
+                      type="text"
+                      value={form.graduationRound}
+                    />
+                    <span className="gasFormInlineText">回</span>
+                  </div>
+
+                  <div className="gasFormGraduateLine gasFormGraduateLine--courses">
+                    <span className="gasFormInlineText">（</span>
+                    <div className="gasFormMiniChoices gasFormMiniChoices--courses">
+                      {COURSE_OPTIONS.map((option) => (
+                        <label key={option} className="gasFormMiniChoice">
+                          <input
+                            checked={form.graduationCourse === option}
+                            className="gasFormMiniChoiceInput"
+                            name="graduationCourse"
+                            onChange={handleChange}
+                            type="radio"
+                            value={option}
+                          />
+                          <span className="gasFormMiniChoiceMark" aria-hidden="true" />
+                          <span>{option}</span>
+                        </label>
+                      ))}
+                    </div>
+                    <span className="gasFormInlineText">）</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="gasFormField">
+              <span className="gasFormLabel">
+                総会に出席
+                <span className="gasFormRequired" aria-label="必須">*</span>
+              </span>
+              <div className="gasFormAttendanceGrid">
+                {ATTENDANCE_OPTIONS.map((option) => {
+                  const isSelected = form.attendance === option;
+                  const modifier = option === "します" ? "attend" : "absent";
+                  return (
+                    <label
+                      key={option}
+                      className={`gasFormAttendanceChoice gasFormAttendanceChoice--${modifier}${isSelected ? " gasFormAttendanceChoice--selected" : ""}`}
+                    >
+                      <input
+                        checked={isSelected}
+                        className="gasFormAttendanceInput"
+                        name="attendance"
+                        onChange={handleChange}
+                        type="radio"
+                        value={option}
+                      />
+                      <span className="gasFormAttendanceMark" aria-hidden="true" />
+                      <span>{option}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="gasFormSection gasFormSection--blue">
+          <div className="gasFormSectionBar" aria-hidden="true" />
+          <div className="gasFormSectionInner">
+            <div className="gasFormSectionHeading">
+              <SectionIcon kind="home" />
+              <div>
+                <h3 className="gasFormSectionTitle">ご住所</h3>
+                <span className="gasFormSectionLine" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="gasFormField gasFormField--narrow">
+              <label className="gasFormLabel" htmlFor="gas-postal-code">
+                郵便番号
+                <span className="gasFormRequired" aria-label="必須">*</span>
+              </label>
+              <input
+                className="gasFormInput"
+                id="gas-postal-code"
+                autoComplete="postal-code"
+                inputMode="numeric"
+                maxLength={8}
+                name="postalCode"
+                onChange={handleChange}
+                pattern="[0-9]{3}-?[0-9]{4}"
+                placeholder="〒"
+                type="text"
+                value={form.postalCode}
+              />
+            </div>
+
+            <div className="gasFormField">
+              <label className="gasFormLabel" htmlFor="gas-address">
+                住所
+                <span className="gasFormRequired" aria-label="必須">*</span>
+              </label>
+              <input
+                className="gasFormInput"
+                id="gas-address"
+                autoComplete="street-address"
+                maxLength={200}
+                name="address"
+                onChange={handleChange}
+                placeholder="ご住所"
+                type="text"
+                value={form.address}
+              />
+            </div>
+
+            <label className="gasFormNoticeCheck">
+              <input
+                checked={form.addressChanged}
+                className="gasFormNoticeCheckInput"
+                name="addressChanged"
+                onChange={handleChange}
+                type="checkbox"
+              />
+              <span className="gasFormNoticeCheckBox" aria-hidden="true" />
+              <span>【お名前・ご住所を変更された方のみ○印を】</span>
+            </label>
+          </div>
+        </section>
+
+        <section className="gasFormSection gasFormSection--violet">
+          <div className="gasFormSectionBar" aria-hidden="true" />
+          <div className="gasFormSectionInner">
+            <div className="gasFormSectionHeading">
+              <SectionIcon kind="comment" />
+              <div>
+                <h3 className="gasFormSectionTitle">コメント</h3>
+                <span className="gasFormSectionLine" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="gasFormField">
+              <label className="gasFormLabel" htmlFor="gas-comment">
+                ◎旧姓・旧住所、ご意見等ございましたら
+              </label>
+              <textarea
+                className="gasFormTextarea"
+                id="gas-comment"
+                maxLength={1000}
+                name="comment"
+                onChange={handleChange}
+                rows={4}
+                value={form.comment}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="gasFormSection gasFormSection--orange">
+          <div className="gasFormSectionBar" aria-hidden="true" />
+          <div className="gasFormSectionInner">
+            <div className="gasFormSectionHeading">
+              <SectionIcon kind="guest" />
+              <div>
+                <h3 className="gasFormSectionTitle">ゲスト情報</h3>
+                <span className="gasFormSectionLine" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="gasFormGuestNotice">
+              ＊同窓会総会には会員（卒業生）どなたでも出席できます。希望する同窓生がおられましたら、お誘いご記入下さい。
+            </div>
+
+            {GUEST_FIELDS.map(({ number, nameKey, eraKey, yearKey }) => {
+              return (
+                <div key={number} className="gasFormGuestCard">
+                  <p className="gasFormGuestTitle">ゲスト {number}</p>
+                  <div className="gasFormField">
+                    <label className="gasFormLabel" htmlFor={`gas-${nameKey}`}>
+                      氏名
+                    </label>
+                    <input
+                      className="gasFormInput"
+                      id={`gas-${nameKey}`}
+                      maxLength={80}
+                      name={nameKey}
+                      onChange={handleChange}
+                      placeholder="氏名"
+                      type="text"
+                      value={form[nameKey]}
+                    />
+                  </div>
+
+                  <div className="gasFormGuestGraduate">
+                    <span className="gasFormInlineText">（</span>
+                    <EraSelector
+                      name={eraKey}
+                      onChange={handleChange}
+                      selected={form[eraKey]}
+                    />
+                    <input
+                      className="gasFormInput gasFormInput--year"
+                      inputMode="numeric"
+                      maxLength={4}
+                      name={yearKey}
+                      onChange={handleChange}
+                      type="text"
+                      value={form[yearKey]}
+                    />
+                    <span className="gasFormInlineText">年3月卒）</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="gasFormSection gasFormSection--green">
+          <div className="gasFormSectionBar" aria-hidden="true" />
+          <div className="gasFormSectionInner">
+            <div className="gasFormSectionHeading">
+              <SectionIcon kind="shield" />
+              <div>
+                <h3 className="gasFormSectionTitle">個人情報の取り扱いについて</h3>
+                <span className="gasFormSectionLine" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="gasFormPrivacyText">
+              <p>当同窓会では、ご記入いただいた個人情報を以下の目的で利用いたします：</p>
+              <ul>
+                <li>同窓会総会および関連イベントの運営</li>
+                <li>同窓会名簿の作成・更新</li>
+                <li>同窓会に関するお知らせの送付</li>
+              </ul>
+              <p>
+                ご提供いただいた個人情報は、法令に基づく場合を除き、上記の目的以外には使用せず、適切に管理いたします。個人情報の取り扱いに関するお問い合わせは、同窓会事務局までご連絡ください。
+              </p>
+            </div>
+
+            <label className="gasFormConsentCard">
+              <input
+                checked={form.privacyConsent}
+                className="gasFormConsentInput"
+                name="privacyConsent"
+                onChange={handleChange}
+                type="checkbox"
+              />
+              <span className="gasFormConsentBox" aria-hidden="true" />
+              <span>
+                個人情報の取り扱いに同意します
+                <small>上記の個人情報の取り扱いについて確認し、同意します。</small>
+              </span>
+            </label>
+          </div>
+        </section>
 
         {status === "error" && (
           <p className="gasFormError" role="alert">
-            {errorMsg || "送信に失敗しました。しばらくしてから再度お試しください。"}
+            {errorMsg || "送信に失敗しました。時間をおいて再度お試しください。"}
           </p>
         )}
 
         <button
           className="gasFormSubmit"
-          type="submit"
           disabled={status === "sending"}
+          type="submit"
         >
-          {status === "sending" ? "送信中…" : "回答を送信する"}
+          {status === "sending" ? "送信中..." : "この内容で送信する"}
         </button>
       </form>
     </div>

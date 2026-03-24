@@ -36,7 +36,7 @@ export function CountdownTimer({ deadlineIso, deadlineLabel }: CountdownTimerPro
   if (timeLeft.expired) {
     return (
       <div className="countdownWrap">
-        <p className="countdownExpired">受付期間は終了しました</p>
+        <p className="countdownExpired">返信期限を過ぎました</p>
       </div>
     );
   }
