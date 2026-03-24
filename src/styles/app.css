@@ -105,42 +105,40 @@
   grid-column: 1;
   grid-row: 1;
   flex: unset;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   width: auto;
   border-right: none;
   border-bottom: 1px solid var(--border);
-  padding: 1rem 4.5rem;
+  padding: 1.8rem 4.5rem;
 }
 
-/* Horizontal lockup: subheading | separator | school name + english */
+/* Vertical lockup: subheading / school name + english */
 .sectionHero .brandLockup {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 0;
+  gap: 0.2rem;
+  text-align: center;
 }
 
 .sectionHero .brandRow {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.6rem;
-  padding-left: 1.4rem;
-  margin-left: 1.4rem;
-  border-left: 1px solid var(--border-strong);
+  gap: 0.7rem;
+  justify-content: center;
 }
 
 .sectionHero .heroBrandZone .brandJapanese {
-  font-size: clamp(1.1rem, 1.35vw, 1.5rem);
+  font-size: clamp(1.4rem, 1.8vw, 2rem);
 }
 
 .sectionHero .brandEnglish {
   width: auto;
-  text-align: left;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
 }
 
 /* badge is now in the center zone — centered */
@@ -1929,6 +1927,7 @@
 }
 
 .gasFormInput,
+.gasFormSelect,
 .gasFormTextarea {
   font-family: var(--font-jp);
   font-size: 0.95rem;
@@ -1944,9 +1943,21 @@
 }
 
 .gasFormInput:focus,
+.gasFormSelect:focus,
 .gasFormTextarea:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(180, 120, 60, 0.15);
+}
+
+/* セレクト専用 */
+.gasFormSelect {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b6840' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
 }
 
 .gasFormTextarea {
