@@ -1340,12 +1340,30 @@
   padding-right: 2rem;
 }
 
+.notionFrameOuter {
+  position: relative;
+}
+
+/* Notionツールバー（「Notionをすぐ使う」ボタン等）を隠すオーバーレイ */
+.notionFrameCover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .notionFrame {
   width: 100%;
   min-height: 46rem;
   border: none;
   display: block;
   background: #fff;
+  position: relative;
+  z-index: 1;
 }
 
 /* ─── FAQ section ─── */

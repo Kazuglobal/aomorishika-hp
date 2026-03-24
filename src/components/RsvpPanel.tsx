@@ -118,13 +118,16 @@ export function RsvpPanel({ links, rsvp, event }: RsvpPanelProps) {
             <span className="notionFormHeaderDot" aria-hidden="true" />
             <p className="notionFormHeaderTitle">{links.iframeTitle}</p>
           </div>
-          <iframe
-            className="notionFrame"
-            src={links.embedUrl}
-            title={links.iframeTitle}
-            loading="lazy"
-            allow="clipboard-write"
-          />
+          <div className="notionFrameOuter">
+            <div className="notionFrameCover" aria-hidden="true" />
+            <iframe
+              className="notionFrame"
+              src={links.embedUrl}
+              title={links.iframeTitle}
+              loading="lazy"
+              allow="clipboard-write"
+            />
+          </div>
         </div>
 
       </div>
