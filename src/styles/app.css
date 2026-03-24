@@ -92,7 +92,7 @@
   flex: 0 0 260px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1.2rem;
   padding: 2.5rem 2.2rem 2.5rem 2.8rem;
   border-right: 1px solid var(--border);
@@ -1009,6 +1009,21 @@
     width: 100%;
     gap: 0.5rem;
     background: none;
+  }
+
+  /* Center brand text on mobile */
+  .sectionHero .brandLockup {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .sectionHero .brandRow {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sectionHero .brandEnglish {
+    text-align: center;
   }
 
   .sectionHero .heroTitleBlock {
