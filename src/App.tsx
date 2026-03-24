@@ -16,25 +16,25 @@ export default function App() {
       <FallingLeaves />
       <FloatingLeaves />
       <TopBar label={eventPageContent.brand.topLabel} />
-      <div className="seasonBanner">
-        <SeasonMessagePanel
-          event={eventPageContent.event}
-          message={eventPageContent.message}
-        />
-      </div>
-      <section className="posterGrid" aria-label="同窓会総会記念パーティーの案内">
-        <div className="posterColumn posterColumnLeft">
+      <div className="mainStack">
+        <div className="sectionHero">
           <HeroPanel
             assets={eventPageContent.assets}
             brand={eventPageContent.brand}
             event={eventPageContent.event}
           />
+        </div>
+        <div className="sectionSeason">
+          <SeasonMessagePanel
+            event={eventPageContent.event}
+            message={eventPageContent.message}
+          />
           <IntroPanel intro={eventPageContent.intro} />
         </div>
-        <div className="posterColumn posterColumnRight">
+        <div className="sectionAccess">
           <AccessPanel access={eventPageContent.access} />
         </div>
-      </section>
+      </div>
 
       <GalleryPanel
         heading={eventPageContent.gallery.heading}

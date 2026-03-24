@@ -52,83 +52,119 @@
   text-transform: uppercase;
 }
 
-/* ─── Season banner (above grid, desktop full-width) ─── */
-.seasonBanner {
-  max-width: 1280px;
-  margin: 0 auto 0;
-  position: relative;
-  z-index: 1;
-  border: 1px solid var(--border);
-  border-bottom: none;
-  background: var(--panel-bg);
-  box-shadow: var(--shadow);
-}
-
-.seasonBanner .seasonPanel {
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem 2.5rem;
-  padding: 1.4rem 2rem;
-  min-height: auto;
-}
-
-.seasonBanner .seasonDivider {
-  width: 1px;
-  height: 3rem;
-  flex-shrink: 0;
-}
-
-.seasonBanner .seasonHeading {
-  max-width: none;
-  font-size: clamp(2rem, 2.4vw, 3rem);
-}
-
-.seasonBanner .bodyCopyCenter {
-  max-width: none;
-  margin-top: 0;
-  padding-bottom: 0;
+/* ─── Main vertical stack ─── */
+.mainStack {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
+  flex-direction: column;
 }
 
-/* ─── Poster grid ─── */
-.posterGrid {
+.sectionHero,
+.sectionSeason,
+.sectionAccess {
   max-width: 1280px;
+  width: 100%;
   margin: 0 auto;
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr);
-  gap: 0;
   border: 1px solid var(--border);
   background: var(--panel-bg);
   box-shadow: var(--shadow);
 }
 
-.posterColumn {
-  display: flex;
-  flex-direction: column;
-  min-height: 672px;
-  background: linear-gradient(180deg, rgba(255, 252, 245, 0.32), rgba(255, 241, 216, 0.04));
+.sectionSeason,
+.sectionAccess {
+  border-top: none;
 }
 
-.posterColumn + .posterColumn {
+/* ─── Hero section: horizontal layout on desktop ─── */
+.sectionHero .heroPanel {
+  flex-direction: row;
+  align-items: stretch;
+  min-height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.heroBrandZone {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 2.2rem 2.5rem;
+  border-right: 1px solid var(--border);
+  min-width: 17rem;
+}
+
+.sectionHero .brandLockup {
+  justify-items: start;
+}
+
+.sectionHero .brandRow {
+  justify-content: flex-start;
+}
+
+.sectionHero .heroBadge {
+  justify-content: flex-start;
+}
+
+.sectionHero .heroTitleBlock {
+  flex: 1;
+  padding: 2.2rem 3rem;
+  justify-items: center;
+  align-content: center;
+  gap: 0.9rem;
+}
+
+.sectionHero .heroEmblemWrap {
+  flex-shrink: 0;
+  margin-top: 0;
+  width: min(20%, 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
   border-left: 1px solid var(--border);
 }
 
-/* Left column: brand and intro */
-.posterColumnLeft {
-  padding: 1.9rem 1.65rem 1.55rem;
-  gap: 1.45rem;
+/* ─── Season section: centered, elegant ─── */
+.sectionSeason .seasonPanel {
+  border: none;
+  background: none;
+  box-shadow: none;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 3rem 2rem 2rem;
 }
 
+.sectionSeason .introPanel {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  justify-items: center;
+}
 
-.posterColumnRight {
-  padding: 1.45rem 1.45rem 1.35rem;
-  gap: 1.15rem;
+.sectionSeason .introPanel .bodyCopy {
+  text-align: center;
+}
+
+/* ─── Access section: map left, info right ─── */
+.sectionAccess .accessPanel {
+  border: none;
+  background: none;
+  box-shadow: none;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 2rem;
+  padding: 2rem 2.5rem;
+  align-items: start;
+}
+
+.sectionAccess .mapFrame {
+  min-height: 20rem;
 }
 
 /* ─── Shared paper surfaces ─── */
@@ -788,19 +824,6 @@
 
 /* ─── Medium desktop ─── */
 @media (min-width: 841px) and (max-width: 1100px) {
-  .posterGrid {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.2fr);
-  }
-
-  .seasonBanner .seasonPanel {
-    padding: 1.1rem 1.5rem;
-    gap: 0.8rem 2rem;
-  }
-
-  .seasonBanner .seasonHeading {
-    font-size: clamp(1.7rem, 2.1vw, 2.5rem);
-  }
-
   .posterShell {
     padding: 0.65rem 0.75rem 0;
   }
@@ -809,21 +832,13 @@
     font-size: 1.2rem;
   }
 
-  .posterColumn {
-    min-height: 580px;
+  .heroBrandZone {
+    min-width: 14rem;
+    padding: 1.8rem 1.8rem;
   }
 
-  .posterColumnLeft {
-    padding: 1.4rem 1.2rem 1.2rem;
-    gap: 1.1rem;
-  }
-
-  .posterColumnRight {
-    padding: 1.1rem 1.1rem 1.05rem;
-  }
-
-  .heroPanel {
-    gap: 0.75rem;
+  .sectionHero .heroTitleBlock {
+    padding: 1.8rem 2rem;
   }
 
   .brandJapanese {
@@ -838,21 +853,26 @@
     font-size: clamp(2.7rem, 2.9vw, 3.8rem);
   }
 
-  .heroEmblemWrap {
-    width: min(80%, 14rem);
+  .sectionHero .heroEmblemWrap {
+    width: min(18%, 140px);
+    padding: 1rem;
   }
 
-  .seasonPanel {
-    padding: 1.3rem 1.1rem 1.2rem;
-    gap: 1rem;
+  .sectionSeason .seasonPanel {
+    padding: 2.2rem 1.8rem 1.8rem;
   }
 
   .seasonHeading {
     font-size: clamp(1.85rem, 2.4vw, 2.9rem);
   }
 
+  .sectionAccess .accessPanel {
+    padding: 1.8rem 2rem;
+    gap: 1.5rem;
+  }
+
   .mapFrame {
-    min-height: 13rem;
+    min-height: 18rem;
   }
 
   .gallerySection {
@@ -871,25 +891,6 @@
 
 /* ─── Mobile ─── */
 @media (max-width: 840px) {
-  .seasonBanner {
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    margin: 0;
-  }
-
-  .seasonBanner .seasonPanel {
-    flex-direction: column;
-    align-items: center;
-    padding: 1.2rem 1rem 1.05rem;
-    gap: 0.9rem;
-  }
-
-  .seasonBanner .seasonDivider {
-    width: 4rem;
-    height: 1px;
-  }
-
   .posterShell {
     padding: 0 0.55rem 0.8rem;
   }
@@ -898,33 +899,79 @@
     display: none;
   }
 
-  .posterGrid {
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.72rem;
-    border: 0;
-    background: transparent;
+  .sectionHero,
+  .sectionSeason,
+  .sectionAccess {
+    border: none;
     box-shadow: none;
-  }
-
-  .posterColumn {
-    min-height: auto;
     background: transparent;
   }
 
-  .posterColumn + .posterColumn {
-    border-left: 0;
+  .sectionSeason,
+  .sectionAccess {
+    border-top: none;
   }
 
-  .posterColumnLeft,
-  .posterColumnRight {
+  /* Hero: restore vertical layout on mobile */
+  .sectionHero .heroPanel {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .heroBrandZone {
+    flex-direction: column;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
     padding: 0;
-    gap: 0.72rem;
+    min-width: auto;
+    width: 100%;
+    gap: 0.5rem;
   }
 
-  .posterColumnLeft {
-    justify-content: flex-start;
+  .sectionHero .heroTitleBlock {
+    padding: 0;
+  }
+
+  .sectionHero .heroEmblemWrap {
+    border-left: none;
+    width: min(82%, 14rem);
+    padding: 0;
+  }
+
+  /* Season: restore card style on mobile */
+  .sectionSeason .seasonPanel {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    max-width: 100%;
+    padding: 1.2rem 1rem 1.05rem;
+  }
+
+  .sectionSeason .introPanel {
+    max-width: 100%;
+    padding: 0 0.6rem;
+    border-top: none;
+    text-align: left;
+    justify-items: start;
+  }
+
+  .sectionSeason .introPanel .bodyCopy {
+    text-align: left;
+  }
+
+  /* Access: restore single-column on mobile */
+  .sectionAccess .accessPanel {
+    grid-template-columns: 1fr;
+    padding: 0.75rem;
+    gap: 0.75rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 250, 240, 0.92), rgba(255, 242, 219, 0.74));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
   }
 
   .heroPanel {
