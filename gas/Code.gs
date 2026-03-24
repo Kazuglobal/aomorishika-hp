@@ -13,7 +13,7 @@
  */
 
 // ▼ スプレッドシートのIDに変更してください（URLの /d/ の後の文字列）
-const SPREADSHEET_ID = 'YOUR_SPREADSHEET_ID';
+const SPREADSHEET_ID = '1DJTQHUSWW2dULwHqOhUYRY3sERdoKviuTfGC1X7ozik';
 const SHEET_NAME = '出欠回答';
 
 function doPost(e) {
