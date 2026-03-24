@@ -79,7 +79,7 @@
 /* ─── Hero section: grid layout on desktop ─── */
 .sectionHero .heroPanel {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 180px 1fr 180px;
   grid-template-rows: auto 1fr;
   min-height: 360px;
   padding: 0;
@@ -102,7 +102,7 @@
 
 /* Desktop: brand strip above event info */
 .sectionHero .heroBrandZone {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 1;
   flex: unset;
   flex-direction: column;
@@ -149,7 +149,7 @@
 
 /* Center: Main event info — the focal point */
 .sectionHero .heroTitleBlock {
-  grid-column: 1;
+  grid-column: 2;
   grid-row: 2;
   flex: 1;
   display: flex;
@@ -166,7 +166,6 @@
   line-height: 1.1;
   padding-bottom: 2rem;
   position: relative;
-  white-space: nowrap;
 }
 
 .sectionHero .heroTitle::after {
@@ -219,10 +218,10 @@
   letter-spacing: 0.05em;
 }
 
-/* Right: Visual accent — spans both brand and event rows */
+/* Right: Visual accent */
 .sectionHero .heroEmblemWrap {
-  grid-column: 2;
-  grid-row: 1 / 3;
+  grid-column: 3;
+  grid-row: 2;
   flex: unset;
   margin-top: 0;
   width: 180px;
@@ -961,9 +960,13 @@
     font-size: clamp(3.5rem, 4.5vw, 5.5rem);
   }
 
+  .sectionHero .heroPanel {
+    grid-template-columns: 130px 1fr 130px;
+  }
+
   .sectionHero .heroEmblemWrap {
     flex: unset;
-    width: 130px;
+    width: auto;
     padding: 1.5rem 1rem;
   }
 

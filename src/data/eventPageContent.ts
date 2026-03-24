@@ -7,7 +7,7 @@ export const eventPageContent = {
   },
   event: {
     eyebrow: "2026 ALUMNI PARTY",
-    title: "同窓会総会記念・\nパーティー",
+    title: "同窓会総会記念・パーティー",
     dateYear: "2026",
     date: "11.14",
     weekday: "土",
