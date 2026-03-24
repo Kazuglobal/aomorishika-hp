@@ -166,6 +166,7 @@
   line-height: 1.1;
   padding-bottom: 2rem;
   position: relative;
+  white-space: nowrap;
 }
 
 .sectionHero .heroTitle::after {
