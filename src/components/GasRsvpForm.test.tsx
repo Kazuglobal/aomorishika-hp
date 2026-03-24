@@ -7,7 +7,7 @@ describe("GasRsvpForm", () => {
     vi.restoreAllMocks();
   });
 
-  it("submits required fields with JSON headers and anti-spam metadata", async () => {
+  it("submits required fields without triggering a CORS preflight and includes anti-spam metadata", async () => {
     vi.spyOn(Date, "now").mockReturnValue(10_000);
     const fetchMock = vi.fn().mockResolvedValue({
       json: async () => ({ success: true }),
@@ -40,11 +40,8 @@ describe("GasRsvpForm", () => {
     expect(url).toBe("https://example.com/form");
     expect(options).toMatchObject({
       method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
     });
+    expect(options.headers).toBeUndefined();
 
     const body = JSON.parse(String(options.body));
     expect(body).toMatchObject({

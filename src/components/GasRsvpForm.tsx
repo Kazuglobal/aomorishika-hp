@@ -170,10 +170,6 @@ export function GasRsvpForm({ gasUrl, title }: Props) {
     try {
       const res = await fetch(gasUrl, {
         method: "POST",
-        headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify({
           ...form,
           submittedAt: formOpenedAt,
