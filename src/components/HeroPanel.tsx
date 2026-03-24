@@ -29,13 +29,13 @@ export function HeroPanel({ assets, brand, event }: HeroPanelProps) {
             <p className="brandEnglish">{brand.englishName}</p>
           </div>
         </div>
+      </div>
+      <div className="heroTitleBlock">
         <div className="heroBadge" aria-label={event.eyebrow}>
           <span className="heroBadgeArc" />
           <span className="heroBadgeLabel">{event.eyebrow}</span>
           <span className="heroBadgeArc heroBadgeArcBottom" />
         </div>
-      </div>
-      <div className="heroTitleBlock">
         <h2 className="heroTitle">{event.title}</h2>
         <div className="heroDateRow">
           <span className="heroDateYear">{event.dateYear}</span>

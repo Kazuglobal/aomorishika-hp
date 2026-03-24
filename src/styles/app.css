@@ -115,9 +115,10 @@
   text-align: left;
 }
 
+/* badge is now in the center zone — centered */
 .sectionHero .heroBadge {
-  justify-content: flex-start;
-  margin-top: 0.1rem;
+  justify-content: center;
+  margin-bottom: 0.5rem;
 }
 
 /* Center: Main event info — the focal point */
@@ -1011,9 +1012,12 @@
   }
 
   .sectionHero .heroTitleBlock {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding: 0;
-    gap: 0.78rem;
+    gap: 0.6rem;
+    text-align: center;
   }
 
   .sectionHero .heroTitle::after,
@@ -1021,33 +1025,50 @@
     display: none;
   }
 
+  .sectionHero .heroBadge {
+    margin-bottom: 0.1rem;
+  }
+
   .sectionHero .heroTitle {
-    font-size: clamp(1.65rem, 7.5vw, 2.3rem);
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
     padding-bottom: 0;
+    line-height: 1.15;
   }
 
   .sectionHero .heroDateRow {
     padding-bottom: 0;
+    margin-top: 0.3rem;
+    gap: 0.35rem 0.45rem;
   }
 
+  .sectionHero .heroDateValue {
+    font-size: clamp(3rem, 17vw, 4.2rem);
+  }
+
+  /* venue: prominent on mobile too */
   .sectionHero .heroVenue {
-    order: unset;
-    font-size: 0.86rem;
-    font-weight: 400;
+    order: 3;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding-bottom: 0;
+    border-top: none;
+    margin-top: 0.2rem;
   }
 
   .sectionHero .heroMeta {
-    order: unset;
-    font-size: 0.86rem;
-    color: inherit;
+    order: 4;
+    font-size: 0.78rem;
+    color: var(--text-soft);
   }
 
   .sectionHero .heroEmblemWrap {
     flex: unset;
     border-left: none;
-    width: min(82%, 14rem);
+    width: min(72%, 11rem);
     padding: 0;
     background: none;
+    margin-top: 0.5rem;
   }
 
   /* Season: restore card style on mobile */
@@ -1082,29 +1103,37 @@
   }
 
   .heroPanel {
-    min-height: calc(100svh - 1.1rem);
-    padding: 1.4rem 0.95rem 1rem;
-    gap: 0.78rem;
-    justify-content: center;
+    min-height: 100svh;
+    padding: 0 0.95rem 1.5rem;
+    gap: 0;
+    justify-content: flex-start;
+  }
+
+  .heroBrandZone {
+    padding: 1.2rem 0 1rem;
+    gap: 0.35rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.4rem;
+    width: 100%;
   }
 
   .brandLockup {
-    gap: 0.15rem;
+    gap: 0.1rem;
   }
 
   .brandSubheading {
-    font-size: 0.76rem;
-    letter-spacing: 0.05em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
   }
 
   .brandRow {
     flex-direction: column;
     align-items: center;
-    gap: 0.1rem;
+    gap: 0.05rem;
   }
 
   .brandJapanese {
-    font-size: clamp(1.3rem, 6.5vw, 1.9rem);
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }
