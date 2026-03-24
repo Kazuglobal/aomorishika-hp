@@ -80,53 +80,126 @@
 .sectionHero .heroPanel {
   flex-direction: row;
   align-items: stretch;
-  min-height: auto;
+  min-height: 320px;
   padding: 0;
   border: none;
   background: none;
   box-shadow: none;
 }
 
+/* Left: Organization identity */
 .heroBrandZone {
-  flex-shrink: 0;
+  flex: 0 0 260px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.8rem;
-  padding: 2.2rem 2.5rem;
+  gap: 1.2rem;
+  padding: 2.5rem 2.2rem 2.5rem 2.8rem;
   border-right: 1px solid var(--border);
-  min-width: 17rem;
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
 }
 
 .sectionHero .brandLockup {
   justify-items: start;
+  gap: 0.4rem;
 }
 
 .sectionHero .brandRow {
   justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.sectionHero .brandEnglish {
+  width: auto;
+  text-align: left;
 }
 
 .sectionHero .heroBadge {
   justify-content: flex-start;
+  margin-top: 0.1rem;
 }
 
+/* Center: Main event info — the focal point */
 .sectionHero .heroTitleBlock {
   flex: 1;
-  padding: 2.2rem 3rem;
-  justify-items: center;
-  align-content: center;
-  gap: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4.5rem;
+  gap: 0;
+  text-align: center;
 }
 
+.sectionHero .heroTitle {
+  font-size: clamp(2.8rem, 4.2vw, 5rem);
+  line-height: 1.1;
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+.sectionHero .heroTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.sectionHero .heroDateRow {
+  padding-bottom: 2rem;
+  gap: 0.55rem;
+  position: relative;
+}
+
+.sectionHero .heroDateRow::after {
+  content: '';
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.sectionHero .heroDateValue {
+  font-size: clamp(4.5rem, 5.5vw, 7rem);
+}
+
+/* Venue: shown prominently, after the date */
+.sectionHero .heroVenue {
+  order: 3;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-main);
+  padding-bottom: 0.6rem;
+}
+
+/* Time: subtle secondary info */
+.sectionHero .heroMeta {
+  order: 4;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  letter-spacing: 0.05em;
+}
+
+/* Right: Visual accent */
 .sectionHero .heroEmblemWrap {
-  flex-shrink: 0;
+  flex: 0 0 160px;
   margin-top: 0;
-  width: min(20%, 180px);
+  width: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 2rem 1.5rem;
   border-left: 1px solid var(--border);
+  background: linear-gradient(160deg, rgba(255, 248, 236, 0.65), rgba(255, 234, 200, 0.3));
 }
 
 /* ─── Season section: centered, elegant ─── */
@@ -833,29 +906,31 @@
   }
 
   .heroBrandZone {
-    min-width: 14rem;
-    padding: 1.8rem 1.8rem;
+    flex: 0 0 210px;
+    padding: 2rem 1.6rem 2rem 2rem;
+    gap: 1rem;
   }
 
   .sectionHero .heroTitleBlock {
-    padding: 1.8rem 2rem;
+    padding: 2.2rem 2.8rem;
+  }
+
+  .sectionHero .heroTitle {
+    font-size: clamp(2.2rem, 3.2vw, 3.8rem);
+    padding-bottom: 1.6rem;
+  }
+
+  .sectionHero .heroDateValue {
+    font-size: clamp(3.5rem, 4.5vw, 5.5rem);
+  }
+
+  .sectionHero .heroEmblemWrap {
+    flex: 0 0 130px;
+    padding: 1.5rem 1rem;
   }
 
   .brandJapanese {
     font-size: clamp(1.3rem, 1.6vw, 1.75rem);
-  }
-
-  .heroTitle {
-    font-size: clamp(1.85rem, 2.2vw, 2.8rem);
-  }
-
-  .heroDateValue {
-    font-size: clamp(2.7rem, 2.9vw, 3.8rem);
-  }
-
-  .sectionHero .heroEmblemWrap {
-    width: min(18%, 140px);
-    padding: 1rem;
   }
 
   .sectionSeason .seasonPanel {
@@ -923,6 +998,7 @@
   }
 
   .heroBrandZone {
+    flex: unset;
     flex-direction: column;
     align-items: center;
     border-right: none;
@@ -931,16 +1007,47 @@
     min-width: auto;
     width: 100%;
     gap: 0.5rem;
+    background: none;
   }
 
   .sectionHero .heroTitleBlock {
+    display: grid;
     padding: 0;
+    gap: 0.78rem;
+  }
+
+  .sectionHero .heroTitle::after,
+  .sectionHero .heroDateRow::after {
+    display: none;
+  }
+
+  .sectionHero .heroTitle {
+    font-size: clamp(1.65rem, 7.5vw, 2.3rem);
+    padding-bottom: 0;
+  }
+
+  .sectionHero .heroDateRow {
+    padding-bottom: 0;
+  }
+
+  .sectionHero .heroVenue {
+    order: unset;
+    font-size: 0.86rem;
+    font-weight: 400;
+  }
+
+  .sectionHero .heroMeta {
+    order: unset;
+    font-size: 0.86rem;
+    color: inherit;
   }
 
   .sectionHero .heroEmblemWrap {
+    flex: unset;
     border-left: none;
     width: min(82%, 14rem);
     padding: 0;
+    background: none;
   }
 
   /* Season: restore card style on mobile */
