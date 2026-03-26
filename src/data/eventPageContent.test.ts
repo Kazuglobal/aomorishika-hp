@@ -40,12 +40,12 @@ describe("eventPageContent", () => {
       venueLabel: expect.any(String),
       address: expect.any(String),
       phone: expect.any(String),
-      parking: expect.any(String),
+      note: expect.any(String),
     });
 
     expect(eventPageContent.links).toMatchObject({
       label: expect.any(String),
-      embedUrl: expect.any(String),
+      gasFormUrl: expect.any(String),
       iframeTitle: expect.any(String),
     });
 

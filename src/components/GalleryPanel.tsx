@@ -27,14 +27,15 @@ export function GalleryPanel({ heading, subheading, items }: GalleryPanelProps) 
             <div key={item.photoIndex} className={`galleryCell galleryCell--${item.photoIndex}`}>
               <div className="galleryPhotoFrame">
                 <div className="galleryPhotoInner">
+                  <img
+                    alt={item.caption || `ギャラリー写真 ${item.photoIndex}`}
+                    className="galleryPhotoImage"
+                    src={`/assets/gallery-photo-${item.photoIndex}.png`}
+                  />
                   <div className="galleryPhotoOverlay">
                     <span className="galleryPhotoMark" aria-hidden="true">✿</span>
                   </div>
                 </div>
-              </div>
-              <div className="galleryCellMeta">
-                <p className="galleryCaption">{item.caption}</p>
-                <span className="galleryYear">{item.year}</span>
               </div>
             </div>
           ))}
