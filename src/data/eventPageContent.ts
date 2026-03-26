@@ -44,15 +44,19 @@ export const eventPageContent = {
     iframeTitle: "定期総会・新幹事歓迎会 出欠フォーム",
   },
   gallery: {
-    heading: "開催要項",
-    subheading: "INFORMATION",
+    heading: "ギャラリー",
+    subheading: "GALLERY",
     items: [
-      { caption: "5月23日(土) 午後6時 開会", year: "日時", photoIndex: 1 },
-      { caption: "古河市中央町1832「ホテル山水」", year: "会場", photoIndex: 2 },
-      { caption: "会費 5,000円", year: "会費", photoIndex: 3 },
-      { caption: "令和7年度卒新幹事は無料", year: "特典", photoIndex: 4 },
-      { caption: "春高バレー全国優勝トークショー", year: "企画", photoIndex: 5 },
-      { caption: "返信期限 5月7日(木)", year: "締切", photoIndex: 6 },
+      { caption: "ギャラリー写真 1", year: "", photoIndex: 1 },
+      { caption: "ギャラリー写真 2", year: "", photoIndex: 2 },
+      { caption: "ギャラリー写真 3", year: "", photoIndex: 3 },
+      { caption: "ギャラリー写真 4", year: "", photoIndex: 4 },
+      { caption: "ギャラリー写真 5", year: "", photoIndex: 5 },
+      { caption: "ギャラリー写真 6", year: "", photoIndex: 6 },
+      { caption: "ギャラリー写真 7", year: "", photoIndex: 7 },
+      { caption: "ギャラリー写真 8", year: "", photoIndex: 8 },
+      { caption: "ギャラリー写真 9", year: "", photoIndex: 9 },
+      { caption: "ギャラリー写真 10", year: "", photoIndex: 10 },
     ],
   },
   rsvp: {
@@ -94,7 +98,7 @@ export const eventPageContent = {
   ],
   assets: {
     logo: "/assets/logo-placeholder.svg",
-    heroIllustration: "/assets/hero-placeholder.svg",
+    heroIllustration: "/assets/gallery-photo-1.png",
     leafImages: ["/assets/leaf-1.svg", "/assets/leaf-2.svg", "/assets/leaf-3.svg"],
   },
 } as const;

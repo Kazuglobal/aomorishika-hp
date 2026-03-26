@@ -771,20 +771,29 @@
 .galleryCell--5 .galleryPhotoInner { background: linear-gradient(135deg, #f1f7ea, #b1cf7d); }
 .galleryCell--6 .galleryPhotoInner { background: linear-gradient(135deg, #f7f5e9, #d2b264); }
 
+.galleryPhotoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.3rem;
+}
+
 .galleryPhotoOverlay {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 245, 225, 0.18);
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.08), rgba(54, 42, 28, 0.12));
 }
 
 .galleryPhotoMark {
   font-size: 2.2rem;
-  opacity: 0.4;
-  color: rgba(46, 88, 64, 0.44);
+  opacity: 0.28;
+  color: rgba(255, 250, 240, 0.78);
   user-select: none;
+  text-shadow: 0 2px 14px rgba(54, 42, 28, 0.25);
 }
 
 .galleryCellMeta {
